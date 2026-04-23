@@ -1,0 +1,2735 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trazabilidad — Dairy Creations</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#1a5c2e;--g1:#e8f5ee;--g2:#c5e8d0;
+  --b:#185FA5;--b1:#e6f1fb;--b2:#b5d4f4;
+  --a:#854F0B;--a1:#faeeda;--a2:#f5c47a;
+  --r:#993556;--r1:#fbeaf0;--r2:#f4c0d1;
+  --dark:#A32D2D;--dark1:#FCEBEB;
+  --bg:#f0f2ee;--card:#fff;--border:#dde0db;
+  --text:#1c1f1a;--muted:#6b7068;
+  --rad:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;}
+
+/* HEADER */
+header{background:var(--g);color:#fff;padding:0 24px;height:52px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;}
+.hlogo{display:flex;align-items:center;gap:10px;}
+.hlogo h1{font-size:15px;font-weight:600;letter-spacing:.2px;}
+.hlogo .dot{width:8px;height:8px;background:#a8d5b8;border-radius:50%;}
+.hsub{font-size:11px;opacity:.6;font-family:'IBM Plex Mono',monospace;}
+
+/* SIDEBAR LAYOUT */
+body{display:flex;flex-direction:column;min-height:100vh;}
+.app-layout{display:flex;flex:1;min-height:0;}
+.sidebar{width:220px;min-width:220px;background:#fff;border-right:1px solid var(--border);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto;}
+.sidebar-logo{padding:16px;border-bottom:1px solid var(--border);}
+.sidebar-logo .logo-title{font-size:14px;font-weight:700;color:var(--text);}
+.sidebar-logo .logo-sub{font-size:11px;color:var(--muted);margin-top:2px;}
+.sidebar-section{padding:16px 10px 4px;font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;}
+.sidebar nav{display:flex;flex-direction:column;padding:6px 8px;gap:2px;border:none;background:none;}
+.ntab{display:flex;align-items:center;gap:8px;padding:9px 10px;border:none;background:none;cursor:pointer;font-size:13px;color:var(--muted);font-family:'IBM Plex Sans',sans-serif;border-radius:6px;text-align:left;width:100%;white-space:nowrap;transition:all .15s;}
+.ntab:hover{background:var(--g1);color:var(--g);}
+.ntab.on{background:var(--g1);color:var(--g);font-weight:600;}
+.sidebar-bottom{margin-top:auto;padding:12px;border-top:1px solid var(--border);}
+.sidebar-user{display:flex;align-items:center;gap:8px;padding:8px;border-radius:6px;}
+.sidebar-avatar{width:28px;height:28px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0;}
+.main{flex:1;padding:20px;overflow-y:auto;background:var(--bg);min-width:0;}
+nav{background:none;border:none;padding:0;flex-direction:column;}
+.pane{display:none;}.pane.on{display:block;}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--rad);padding:18px 22px;margin-bottom:14px;}
+.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border);}
+.card-title{font-size:13px;font-weight:600;color:var(--g);display:flex;align-items:center;gap:6px;}
+.card-actions{display:flex;gap:6px;}
+
+/* SECTION BAND */
+.band{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:4px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px;}
+.band-g{background:var(--g1);color:var(--g);}
+.band-b{background:var(--b1);color:var(--b);}
+.band-a{background:var(--a1);color:var(--a);}
+.band-r{background:var(--r1);color:var(--r);}
+
+/* GMAIL */
+.gmail-box{background:linear-gradient(135deg,var(--g1),var(--b1));border:1px solid var(--g2);border-radius:var(--rad);padding:18px 22px;margin-bottom:14px;}
+.gmail-title{font-size:14px;font-weight:600;color:var(--g);margin-bottom:4px;}
+.gmail-desc{font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.5;}
+.gmail-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.gstatus{font-size:11px;font-family:'IBM Plex Mono',monospace;color:var(--muted);padding:5px 10px;background:#fff;border-radius:20px;border:1px solid var(--border);}
+.email-list{margin-top:12px;display:flex;flex-direction:column;gap:6px;}
+.eitem{background:#fff;border:1px solid var(--border);border-radius:6px;padding:10px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.eitem.done{border-color:var(--g2);background:var(--g1);}
+.emeta{flex:1;min-width:180px;}
+.esubj{font-size:12px;font-weight:500;margin-bottom:2px;}
+.efrom{font-size:10px;color:var(--muted);font-family:'IBM Plex Mono',monospace;}
+.edate{font-size:11px;color:var(--muted);white-space:nowrap;}
+
+/* UPLOAD */
+.dropzone{border:2px dashed var(--border);border-radius:var(--rad);padding:28px 20px;text-align:center;cursor:pointer;transition:all .2s;background:var(--bg);margin-bottom:14px;}
+.dropzone:hover,.dropzone.drag{border-color:var(--g);background:var(--g1);}
+.dropzone input{display:none;}
+.dropzone .ico{font-size:32px;margin-bottom:8px;}
+.dropzone h3{font-size:13px;font-weight:600;margin-bottom:3px;}
+.dropzone p{font-size:11px;color:var(--muted);}
+
+/* EXTRACT PREVIEW */
+.ext-box{display:none;background:var(--g1);border:1px solid var(--g2);border-radius:var(--rad);padding:14px 18px;margin-bottom:14px;}
+.ext-box.show{display:block;}
+.ext-title{font-size:12px;font-weight:600;color:var(--g);margin-bottom:10px;}
+.ext-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:6px;margin-bottom:12px;}
+.ext-field{background:#fff;border-radius:5px;padding:7px 10px;border:1px solid var(--g2);}
+.ext-label{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-bottom:2px;}
+.ext-value{font-size:12px;font-weight:500;font-family:'IBM Plex Mono',monospace;color:var(--text);}
+
+/* SPINNER */
+.spin-box{display:none;text-align:center;padding:16px;color:var(--g);}
+.spin-box.show{display:block;}
+.spinner{width:26px;height:26px;border:3px solid var(--g1);border-top-color:var(--g);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 8px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* FORM */
+.fg{display:flex;flex-direction:column;gap:3px;}
+.grid{display:grid;gap:10px;margin-bottom:10px;}
+.g2{grid-template-columns:1fr 1fr;}
+.g3{grid-template-columns:1fr 1fr 1fr;}
+.g4{grid-template-columns:1fr 1fr 1fr 1fr;}
+.g5{grid-template-columns:1fr 1fr 1fr 1fr 1fr;}
+label{font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.4px;}
+input,select{border:1px solid var(--border);border-radius:5px;padding:7px 9px;font-size:13px;background:#fff;color:var(--text);width:100%;font-family:'IBM Plex Sans',sans-serif;transition:border-color .15s;}
+input:focus,select:focus{outline:none;border-color:var(--g);}
+input[type=date],input[type=time],input[type=number],select,.auto{text-transform:none;}
+#p-julian::-webkit-outer-spin-button,#p-julian::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+input.auto{background:var(--b1);border-color:var(--b2);color:var(--b);font-family:'IBM Plex Mono',monospace;font-weight:500;}
+
+/* BUTTONS */
+.btn{padding:8px 16px;border-radius:5px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:12px;font-weight:600;font-family:'IBM Plex Sans',sans-serif;transition:all .15s;display:inline-flex;align-items:center;gap:5px;}
+.btn:disabled{opacity:.45;cursor:not-allowed;}
+.btn-g{background:var(--g);border-color:var(--g);color:#fff;}
+.btn-g:hover:not(:disabled){background:#145224;}
+.btn-out{border-color:var(--g);color:var(--g);}
+.btn-out:hover{background:var(--g1);}
+.btn-gmail{border-color:#dd4b39;color:#dd4b39;}
+.btn-gmail:hover:not(:disabled){background:#fff5f4;}
+.btn-sm{padding:4px 9px;font-size:11px;}
+.btn-del{border-color:#fca5a5;color:#991b1b;background:#fff5f5;}
+.btn-row{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;}
+
+/* TABLE */
+.twrap{overflow-x:auto;}
+table{width:100%;font-size:12px;border-collapse:collapse;min-width:500px;}
+th{text-align:left;padding:8px 9px;font-size:9px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid var(--g1);background:#fafafa;white-space:nowrap;}
+td{padding:7px 9px;border-bottom:1px solid #f0f0f0;vertical-align:middle;}
+tr:hover td{background:#fafff9;}
+.empty td{text-align:center;padding:28px;color:var(--muted);font-style:italic;}
+
+/* BADGES */
+.badge{display:inline-block;font-size:9px;padding:2px 7px;border-radius:20px;font-weight:700;font-family:'IBM Plex Mono',monospace;white-space:nowrap;}
+.bg{background:var(--g1);color:var(--g);}
+.bb{background:var(--b1);color:var(--b);}
+.ba{background:var(--a1);color:var(--a);}
+.br{background:var(--r1);color:var(--r);}
+.bpdf{background:#fef3c7;color:#92400e;}
+.bgmail{background:#fce8e6;color:#c5221f;}
+.bman{background:#f3f4f6;color:#374151;}
+
+/* ALERTS */
+.alert{border-radius:5px;padding:10px 14px;font-size:12px;margin-bottom:10px;display:none;}
+.alert.show{display:block;}
+.aok{background:var(--g1);color:var(--g);border:1px solid var(--g2);}
+.aerr{background:#fff5f5;color:#991b1b;border:1px solid #fca5a5;}
+.ainfo{background:var(--b1);color:var(--b);border:1px solid var(--b2);}
+
+/* BALANCE CARD */
+.balance-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;}
+.bal-item{border-radius:var(--rad);padding:14px;text-align:center;}
+.bal-item .bal-val{font-size:22px;font-weight:600;font-family:'IBM Plex Mono',monospace;}
+.bal-item .bal-lab{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-top:3px;}
+.bal-recv{background:var(--g1);color:var(--g);}
+.bal-used{background:var(--b1);color:var(--b);}
+.bal-lost{background:var(--dark1);color:var(--dark);}
+.bal-pct{background:var(--a1);color:var(--a);}
+
+/* CHECKS */
+.check-group{border:1px solid var(--border);border-radius:5px;padding:8px 10px;display:flex;flex-direction:column;gap:5px;min-height:36px;}
+.check-row{display:flex;align-items:center;gap:7px;font-size:12px;cursor:pointer;}
+.check-row input[type=checkbox]{width:auto;}
+
+/* METRICS */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;}
+.met{background:var(--card);border:1px solid var(--border);border-radius:var(--rad);padding:14px;}
+.met-l{font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;}
+.met-v{font-size:24px;font-weight:600;font-family:'IBM Plex Mono',monospace;}
+.met-s{font-size:10px;color:var(--muted);margin-top:2px;}
+
+/* TRAZABILIDAD */
+.ti{padding:10px 0;border-bottom:1px solid #f0f0f0;}
+.ti-head{display:flex;align-items:center;gap:7px;margin-bottom:4px;flex-wrap:wrap;}
+.ti-sub{padding-left:10px;font-size:11px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+
+@media(max-width:680px){.g2,.g3,.g4,.g5{grid-template-columns:1fr;}.metrics,.balance-grid{grid-template-columns:1fr 1fr;}}
+</style>
+<script src="https://accounts.google.com/gsi/client" async></script>
+</head>
+<body>
+
+<header>
+  <div class="hlogo">
+    <div class="dot"></div>
+    <h1>Trazabilidad — Dairy Creations</h1>
+  </div>
+  <span class="hsub">Port Orange, FL</span>
+</header>
+
+<div class="app-layout">
+<div class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-title">Dairy Creations</div>
+    <div class="logo-sub">Port Orange, FL</div>
+  </div>
+
+  <div class="sidebar-section">📥 Recepción</div>
+  <nav>
+    <button class="ntab on" onclick="goTab('tanques')">🥛 Leche</button>
+    <button class="ntab" onclick="goTab('cuajada')">📦 Cuajada</button>
+    <button class="ntab" onclick="goTab('crema')">🧴 Crema</button>
+  </nav>
+
+  <div class="sidebar-section">⚖️ Inventario</div>
+  <nav>
+    <button class="ntab" onclick="goTab('inventario')">📊 Stock general</button>
+  </nav>
+
+  <div class="sidebar-section">🏭 Producción</div>
+  <nav>
+    <button class="ntab" onclick="goTab('produccion')">🧀 Queso</button>
+    <button class="ntab" onclick="goTab('mano')">🤲 Queso de mano</button>
+    <button class="ntab" onclick="goTab('empcrema')">🧴 Empaque crema</button>
+  </nav>
+
+  <div class="sidebar-section">📊 Reportes</div>
+  <nav>
+    <button class="ntab" onclick="goTab('resumen')">📈 Resumen</button>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div class="sidebar-user">
+      <div class="sidebar-avatar">DC</div>
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--text)">dcmilklab</div>
+        <div style="font-size:10px;color:var(--muted)">@gmail.com</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ══════════════════════════════════════ -->
+<!-- TANQUES DE LECHE                      -->
+<!-- ══════════════════════════════════════ -->
+<div id="pane-tanques" class="pane on">
+
+  <!-- GMAIL IMPORT -->
+  <div class="gmail-box">
+    <div class="gmail-title">📧 Importar manifiesto desde Gmail</div>
+    <div class="gmail-desc">Busca en <strong>dcmilklab@gmail.com</strong> los correos de <strong>no-reply@dairy.com</strong> con asunto <em>DDCMM Manifest</em>. Primero autoriza el acceso a Gmail:</div>
+    <div style="margin-bottom:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <button class="btn" id="btn-gmail-auth" onclick="authGmail()" style="border-color:#4285f4;color:#4285f4;display:flex;align-items:center;gap:6px">
+        <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+        Autorizar Gmail
+      </button>
+      <button class="btn btn-sm" id="btn-gmail-logout" onclick="logoutGmail()" style="display:none;border-color:#ccc;color:var(--muted)">↺ Cambiar cuenta</button>
+      <span id="gmail-auth-status" style="font-size:12px;color:var(--muted)">Sin autorizar</span>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <button class="btn btn-g" id="btn-gmail" onclick="buscarCorreos()">✉ Buscar correos</button>
+      <span id="gmail-spin" class="spin"></span>
+      <span id="gstatus" style="font-size:12px;color:var(--muted)">Sin revisar aún</span>
+    </div>
+    <div id="email-list" style="margin-top:10px"></div>
+    <div id="pdf-spin" class="spin" style="margin-top:8px"></div>
+    <div id="ext-box" class="ext-box">
+      <div class="ext-title">✅ Datos extraídos del PDF — revisa y confirma</div>
+      <div id="ext-fields"></div>
+      <div class="btn-row">
+        <button class="btn btn-g" onclick="confirmar()">✓ Confirmar y guardar</button>
+        <button class="btn btn-out" onclick="cancelarExtraccion()">Cancelar</button>
+      </div>
+    </div>
+    <div id="alert-ok" class="alert alert-ok" style="display:none"></div>
+    <div id="alert-err" class="alert alert-err" style="display:none"></div>
+    <div id="alert-info" class="alert alert-info" style="display:none"></div>
+  </div>
+
+  <!-- PDF MANUAL UPLOAD -->
+  <div class="card">
+    <div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:8px">📄 Subir PDF manualmente</div>
+    <div class="drop-zone" id="drop-zone" ondragover="event.preventDefault()" ondrop="onDrop(event)" onclick="document.getElementById('pdf-input').click()">
+      <div style="font-size:28px;margin-bottom:6px">📋</div>
+      <div style="font-size:13px;font-weight:600">Arrastra el PDF aquí o haz clic</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px">Raw Milk Manifest — Dairy Farmers of America</div>
+    </div>
+    <input type="file" id="pdf-input" accept=".pdf" style="display:none" onchange="onPDFFile(this.files[0])">
+  </div>
+
+  <!-- MANUAL REGISTER -->
+  <div class="card">
+    <div class="card-head"><div class="card-title">✏️ Registro manual de tanque</div></div>
+    <div class="band band-g">Identificación del manifiesto</div>
+    <div class="grid g4">
+      <div class="fg"><label>Lote (LT #) *</label><input id="tl-lt"></div>
+      <div class="fg"><label>Ticket *</label><input id="tl-tk"></div>
+      <div class="fg"><label>Fecha de llegada *</label><input type="date" id="tl-fllegada"></div>
+      <div class="fg"><label>Hora de llegada *</label><input type="time" id="tl-hllegada"></div>
+    </div>
+    <div class="grid g4">
+      <div class="fg"><label>Fecha de recibido *</label><input type="date" id="tl-frecibido"></div>
+      <div class="fg"><label>Hora de recibido *</label><input type="time" id="tl-hrecibido"></div>
+      <div class="fg"><label>Recibe *</label>
+        <select id="tl-recibe" style="text-transform:none">
+          <option value="">-- Seleccionar --</option>
+          <option value="JAVIER LEYVA">Javier Leyva</option>
+          <option value="MARLON SALMERON">Marlon Salmerón</option>
+        </select>
+      </div>
+      <div class="fg"><label>Proveedor</label>
+        <input id="tl-prov" value="DAIRY FARMERS OF AMERICA" readonly style="background:var(--bg);color:var(--muted)">
+      </div>
+    </div>
+    <div class="band band-b" style="margin-top:4px">Pesos *</div>
+    <div class="grid g3">
+      <div class="fg"><label>Manifest Weight (lb) *</label><input type="number" id="tl-penviado" oninput="calcGalones()"></div>
+      <div class="fg"><label>Plant Net Weight (lb) *</label><input type="number" id="tl-precibido" oninput="calcGalones()"></div>
+      <div class="fg"><label>Diferencia (lb)</label><input id="tl-varianza" class="auto" readonly></div>
+    </div>
+    <div class="grid g2">
+      <div class="fg"><label>Galones (calculado)</label><input id="tl-galones" class="auto" readonly></div>
+      <div class="fg"><label>Observaciones</label><input id="tl-obs"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-g" onclick="addTanqueManual()">+ Registrar tanque</button>
+      <button class="btn btn-out" onclick="limpiarTanque()">Limpiar</button>
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="card">
+    <div class="card-head"><div class="card-title">Tanques registrados</div><button class="btn btn-sm btn-out" onclick="exportCSV('tanques')">↓ CSV</button></div>
+    <div class="twrap"><table>
+      <thead><tr><th>Fuente</th><th>Lote (LT#)</th><th>Ticket</th><th>F. llegada</th><th>H. llegada</th><th>F. recibido</th><th>H. recibido</th><th>Recibe</th><th>Lb enviadas</th><th>Lb recibidas</th><th>Diferencia</th><th>Galones disp.</th><th>Proveedor</th><th>Obs</th><th></th></tr></thead>
+      <tbody id="tb-tanques"></tbody>
+    </table></div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════ -->
+<!-- PRODUCCIÓN DIARIA                     -->
+<!-- ══════════════════════════════════════ -->
+<div id="pane-produccion" class="pane">
+  <div class="card">
+    <div class="card-head"><div class="card-title">🧀 Registrar batch de producción</div></div>
+
+    <div class="band band-g">Identificación</div>
+    <div class="grid g4">
+      <div class="fg">
+        <label>Lote de producción <span style="font-weight:400;color:var(--muted)">(Día juliano + Batch + Año)</span></label>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <input id="p-julian" type="number" min="1" max="366" style="width:80px;text-align:center;font-weight:700;font-size:15px;-moz-appearance:textfield" oninput="buildLote()">
+          <select id="p-batch" onchange="buildLote()" style="width:70px;text-align:center;font-weight:700;font-size:15px;text-transform:none">
+            <option value="">--</option>
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+          </select>
+          <span style="font-size:13px;color:var(--muted);white-space:nowrap">/ <span id="p-ano" style="font-weight:600;color:var(--text)"></span></span>
+          <input id="p-lote" class="auto" readonly style="flex:1;font-weight:700;font-size:14px;letter-spacing:1px;text-align:center">
+        </div>
+      </div>
+      <div class="fg"><label>Fecha producción</label><input type="date" id="p-fecha" onchange="buildLote()"></div>
+      <div class="fg"><label>Lote leche (LT#)</label><select id="p-lt"><option value="">-- Seleccionar --</option></select></div>
+      <div class="fg"><label>Operador</label>
+        <select id="p-oper" style="text-transform:none">
+          <option value="">-- Seleccionar --</option>
+          <option value="JAVIER LEYVA">Javier Leyva</option>
+          <option value="MARLON SALMERON">Marlon Salmerón</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="band band-b" style="margin-top:4px">Uso de leche</div>
+    <div class="grid g3">
+      <div class="fg"><label>Galones disponibles del tanque</label><input type="number" id="p-gdis" class="auto" readonly></div>
+      <div class="fg"><label>Galones usados en este batch</label><input type="number" id="p-gusados" step="0.01" oninput="calcRestante()"></div>
+      <div class="fg"><label>Galones restantes (después de este batch)</label><input type="number" id="p-grestantes" class="auto" readonly></div>
+    </div>
+
+    <div class="band band-a" style="margin-top:4px">Queso producido</div>
+    <div class="grid g3" style="margin-bottom:10px">
+      <div class="fg"><label>Tipo de queso</label>
+        <select id="p-tipo" onchange="calcTotalQueso()"><option value="Llanero">Llanero</option><option value="Freir">Freir</option></select>
+      </div>
+      <div class="fg"><label>Número de moldes</label><input type="number" id="p-moldes" min="0" step="1"></div>
+      <div class="fg"><label>Rendimiento (Gal/Lb)</label><input id="p-rend" class="auto" readonly></div>
+    </div>
+    <div style="border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-bottom:10px;">
+      <div style="background:var(--a1);padding:7px 14px;font-size:10px;font-weight:700;color:var(--a);text-transform:uppercase;letter-spacing:.5px;display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:8px;">
+        <span>Porcionado (lb)</span><span>Bloques (lb)</span><span>Bajo peso (lb)</span><span>Recortes (lb)</span><span>Total producido (lb)</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:8px;padding:10px 14px;background:#fff;align-items:end;">
+        <div class="fg"><input type="number" id="p-porcionado" step="0.1" oninput="calcTotalQueso()"></div>
+        <div class="fg"><input type="number" id="p-bloques" step="0.1" oninput="calcTotalQueso()"></div>
+        <div class="fg"><input type="number" id="p-bajopeso" step="0.1" oninput="calcTotalQueso()"></div>
+        <div class="fg"><input type="number" id="p-recortes" step="0.1" oninput="calcTotalQueso()"></div>
+        <div class="fg"><input id="p-lbqueso" class="auto" readonly style="font-weight:700;font-size:14px"></div>
+      </div>
+      <div style="background:var(--bg);padding:7px 14px;display:flex;gap:20px;border-top:1px solid var(--border);">
+        <span style="font-size:11px;color:var(--muted)">Recortes totales: <strong id="p-recortes-total" style="color:var(--a)">0 lb</strong></span>
+        <span style="font-size:11px;color:var(--muted)">(Bajo peso + Recortes)</span>
+      </div>
+    </div>
+    <div class="fg"><label>Observaciones</label><input id="p-obs"></div>
+
+    <div class="btn-row">
+      <button class="btn btn-g" onclick="addProduccion()">+ Registrar batch</button>
+      <button class="btn btn-out" onclick="limpiarProd()">Limpiar</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title">Batches registrados</div>
+      <button class="btn btn-sm btn-out" onclick="exportCSV('prod')">↓ CSV</button>
+    </div>
+    <div class="twrap"><table>
+      <thead><tr><th>Lote prod.</th><th>Fecha</th><th>Lote leche</th><th>Operador</th><th>Gal usados</th><th>Tipo</th><th>Moldes</th><th>Porcionado</th><th>Bloques</th><th>Bajo peso</th><th>Recortes</th><th>Rec. total</th><th>Total lb</th><th>Rendimiento (Gal/Lb)</th><th>Obs</th><th></th></tr></thead>
+      <tbody id="tb-prod"></tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- INVENTARIO                            -->
+<!-- ══════════════════════════════════════ -->
+<div id="pane-inventario" class="pane">
+  <div class="card">
+    <div class="card-head"><div class="card-title">⚖️ Inventario — Stock de materia prima</div></div>
+
+    <!-- LECHE -->
+    <div class="band band-g" style="margin-top:0;display:flex;justify-content:space-between;align-items:center">
+      <span>🥛 Leche — Galones disponibles</span>
+      <div style="display:flex;gap:6px">
+        <select id="inv-mes" onchange="renderInventario()" style="font-size:11px;padding:3px 6px;width:auto;text-transform:none">
+          <option value="">Todos los meses</option>
+          <option value="01">Enero</option><option value="02">Febrero</option>
+          <option value="03">Marzo</option><option value="04">Abril</option>
+          <option value="05">Mayo</option><option value="06">Junio</option>
+          <option value="07">Julio</option><option value="08">Agosto</option>
+          <option value="09">Septiembre</option><option value="10">Octubre</option>
+          <option value="11">Noviembre</option><option value="12">Diciembre</option>
+        </select>
+        <select id="inv-ano" onchange="renderInventario()" style="font-size:11px;padding:3px 6px;width:auto;text-transform:none">
+          <option value="">Todos los años</option>
+          <option value="2026">2026</option>
+          <option value="2027">2027</option>
+        </select>
+      </div>
+    </div>
+    <div id="inv-leche-cards" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:16px"></div>
+    <div class="twrap" style="margin-bottom:20px"><table>
+      <thead><tr><th>LT#</th><th>Ticket</th><th>Fecha recibo</th><th>Recibe</th><th>Gal. recibidos</th><th>Gal. usados</th><th>Gal. disponibles</th><th>% Aprov.</th><th>Estado</th><th></th></tr></thead>
+      <tbody id="inv-tb-leche"></tbody>
+    </table></div>
+
+    <!-- CUAJADA -->
+    <div class="band band-a" style="display:flex;justify-content:space-between;align-items:center">
+      <span>📦 Cuajada — Libras disponibles</span>
+      <div style="display:flex;gap:6px">
+        <input id="cj-search" type="text" style="width:120px;font-size:11px;padding:3px 8px;text-transform:none" oninput="renderInventario()">
+        <select id="cj-filter-prov" onchange="renderInventario()" style="font-size:11px;padding:3px 6px;width:auto;text-transform:none">
+          <option value="">Todos</option>
+          <option value="Losurdo">Losurdo</option>
+          <option value="Providence">Providence</option>
+        </select>
+        <select id="cj-filter-est" onchange="renderInventario()" style="font-size:11px;padding:3px 6px;width:auto;text-transform:none">
+          <option value="">Todos</option>
+          <option value="activo">Con stock</option>
+          <option value="agotado">Agotados</option>
+        </select>
+      </div>
+    </div>
+    <div id="inv-cuajada-cards" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:16px"></div>
+    <div class="twrap" style="margin-bottom:20px"><table>
+      <thead><tr><th>Lote</th><th>Proveedor</th><th>Lb recibidas</th><th>Lb usadas</th><th>Lb disponibles</th><th>Estado</th></tr></thead>
+      <tbody id="inv-tb-cuajada"></tbody>
+    </table></div>
+
+    <!-- CREMA -->
+    <div class="band band-b">🧴 Crema — Libras disponibles</div>
+    <div id="inv-crema-cards" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:16px"></div>
+    <div class="twrap"><table>
+      <thead><tr><th>Lote</th><th>Fecha recibo</th><th>Expiración</th><th>Lb recibidas</th><th>Lb empacadas</th><th>Lb disponibles</th><th>Estado</th></tr></thead>
+      <tbody id="inv-tb-crema"></tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- BALANCE POR TANQUE                    -->
+<!-- ══════════════════════════════════════ -->
+<div id="pane-balance" class="pane">
+  <div id="balance-cards"></div>
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title">Balance completo por tanque</div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <select id="bal-mes" onchange="renderBalance()" style="font-size:12px;padding:4px 8px;width:auto;text-transform:none">
+          <option value="">Todos los meses</option>
+          <option value="01">Enero</option><option value="02">Febrero</option>
+          <option value="03">Marzo</option><option value="04">Abril</option>
+          <option value="05">Mayo</option><option value="06">Junio</option>
+          <option value="07">Julio</option><option value="08">Agosto</option>
+          <option value="09">Septiembre</option><option value="10">Octubre</option>
+          <option value="11">Noviembre</option><option value="12">Diciembre</option>
+        </select>
+        <select id="bal-ano" onchange="renderBalance()" style="font-size:12px;padding:4px 8px;width:auto;text-transform:none">
+          <option value="">Todos los años</option>
+          <option value="2026">2026</option>
+          <option value="2027">2027</option>
+          <option value="2028">2028</option>
+        </select>
+        <span id="bal-count" style="font-size:11px;color:var(--muted)"></span>
+      </div>
+    </div>
+    <div class="twrap"><table>
+      <thead><tr><th>Lote (LT#)</th><th>Ticket</th><th>Fecha</th><th>Gal. recibidos</th><th>Gal. usados</th><th>Gal. desperdicio</th><th>% Aprovechamiento</th><th>Batches del día</th><th>Lb queso total</th><th>Estado</th><th></th></tr></thead>
+      <tbody id="tb-balance"></tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- CUAJADA                               -->
+<!-- ══════════════════════════════════════ -->
+<div id="pane-cuajada" class="pane">
+  <div class="card">
+    <div class="card-head"><div class="card-title">📦 Registrar lote de cuajada</div></div>
+    <div class="grid g3">
+      <div class="fg"><label>PO / Lote cuajada</label><input id="c-lote"></div>
+      <div class="fg"><label>Fecha recibido</label><input type="date" id="c-fecha"></div>
+      <div class="fg"><label>Proveedor</label>
+        <select id="c-prov" onchange="calcPiezasCuajada()"><option value="Losurdo">Losurdo</option><option value="Providence">Providence</option></select>
+      </div>
+    </div>
+    <div class="grid g3">
+      <div class="fg"><label>Fecha de empaque (proveedor)</label><input type="date" id="c-pack"></div>
+      <div class="fg"><label>Libras totales recibidas</label><input type="number" id="c-lb" oninput="calcPiezasCuajada()"></div>
+      <div class="fg"><label>Piezas <span id="c-pcs-hint" style="font-weight:400;color:var(--muted)">(auto)</span></label><input id="c-pcs" class="auto" readonly></div>
+    </div>
+    <div class="grid g2">
+      <div class="fg"><label>Lb por pieza <span id="c-lbpp-hint" style="font-weight:400;color:var(--muted)"></span></label><input id="c-lbpp" class="auto" readonly></div>
+      <div class="fg"><label>Observaciones</label><input id="c-obs"></div>
+    </div>
+    <div class="btn-row"><button class="btn btn-g" onclick="addCuajada()">+ Registrar cuajada</button></div>
+  </div>
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title">Lotes de cuajada</div>
+      <button class="btn btn-sm btn-out" onclick="exportCSV('cuajada')">↓ CSV</button>
+    </div>
+    <div class="twrap"><table>
+      <thead><tr><th>PO/Lote</th><th>Fecha recibo</th><th>Proveedor</th><th>F. empaque proveedor</th><th>Lb/pieza</th><th>Piezas</th><th>Libras totales</th><th>Obs</th><th></th></tr></thead>
+      <tbody id="tb-cuajada"></tbody>
+    </table></div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- QUESO DE MANO                         -->
+<!-- ══════════════════════════════════════ -->
+<div id="pane-mano" class="pane">
+
+  <!-- SECCION 1: REGISTRO DE BATCH (proceso) -->
+  <div class="card">
+    <div class="card-head"><div class="card-title">🤲 Registrar batch de proceso — queso de mano</div></div>
+
+    <div class="band band-g">Identificación del batch</div>
+    <div class="grid g4">
+      <div class="fg">
+        <label>Lote / Batch <span style="font-weight:400;color:var(--muted)">(Día juliano + Batch + Año)</span></label>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <input id="m-julian" type="number" min="1" max="366" style="width:80px;text-align:center;font-weight:700;font-size:15px;-moz-appearance:textfield" oninput="buildLoteMano()">
+          <select id="m-batch" onchange="buildLoteMano()" style="width:70px;text-align:center;font-weight:700;font-size:15px;text-transform:none">
+            <option value="">--</option>
+            <option value="A">A</option><option value="B">B</option>
+            <option value="C">C</option><option value="D">D</option>
+          </select>
+          <span style="font-size:13px;color:var(--muted);white-space:nowrap">/ <span id="m-ano" style="font-weight:600;color:var(--text)"></span></span>
+          <input id="m-lote" class="auto" readonly style="flex:1;font-weight:700;font-size:14px;letter-spacing:1px;text-align:center">
+        </div>
+      </div>
+      <div class="fg"><label>Fecha</label><input type="date" id="m-fecha" onchange="buildLoteMano()"></div>
+      <div class="fg"><label>Operador</label>
+        <select id="m-oper" style="text-transform:none">
+          <option value="">-- Seleccionar --</option>
+          <option value="RICARDO OROZCO">Ricardo Orozco</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="band band-a" style="margin-top:4px">Cuajada usada en este batch</div>
+    <div style="border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-bottom:10px;">
+      <div style="display:grid;grid-template-columns:120px 1fr 90px 90px 110px 110px;gap:0;background:var(--bg);padding:8px 14px;border-bottom:1px solid var(--border);">
+        <span style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px">Proveedor</span>
+        <span style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px">Lote</span>
+        <span style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;text-align:center">Stock (lb)</span>
+        <span style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;text-align:center">Lb/pza</span>
+        <span style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;text-align:center">Lb a usar</span>
+        <span style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;text-align:center">Stock restante</span>
+      </div>
+      <div id="cj-checks" style="display:flex;flex-direction:column;">
+        <div style="padding:16px;text-align:center;font-size:12px;color:var(--muted)">Registre cuajadas primero</div>
+      </div>
+      <div style="background:var(--a1);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);">
+        <div style="display:flex;gap:20px;align-items:center;">
+          <span style="font-size:11px;font-weight:600;color:var(--a)">Total cuajada:</span>
+          <span style="font-size:13px;font-weight:600;color:var(--g)">Losurdo: <span id="total-lb-losurdo" style="font-family:'IBM Plex Mono',monospace">0</span> lb</span>
+          <span style="font-size:13px;font-weight:600;color:var(--b)">Providence: <span id="total-lb-prov" style="font-family:'IBM Plex Mono',monospace">0</span> lb</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:11px;font-weight:600;color:var(--a)">Total:</span>
+          <span id="total-lb-cuajada" style="font-size:20px;font-weight:700;font-family:'IBM Plex Mono',monospace;color:var(--a)">0 lb</span>
+        </div>
+      </div>
+    </div>
+    <div class="fg" style="margin-bottom:10px"><label>Observaciones</label><input id="m-obs"></div>
+    <div class="btn-row">
+      <button class="btn btn-g" onclick="addMano()">+ Registrar batch</button>
+      <button class="btn btn-out" onclick="limpiarMano()">Limpiar</button>
+    </div>
+  </div>
+
+  <!-- SECCION 2: REGISTRO DE PRODUCCION (empaque del día) -->
+  <div class="card">
+    <div class="card-head"><div class="card-title">📦 Registrar producción del día</div></div>
+    <div class="band band-g">Seleccionar lote del día</div>
+    <div class="grid g2" style="margin-bottom:10px">
+      <div class="fg">
+        <label>Lote del día <span style="font-weight:400;color:var(--muted)">(selecciona de los batches registrados)</span></label>
+        <select id="mp-lote-sel" onchange="onSelectLoteMP()" style="text-transform:none;font-weight:700;font-size:14px">
+          <option value="">-- Seleccionar lote --</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Cuajada total del día</label>
+        <input id="mp-cuaj-total" class="auto" readonly>
+      </div>
+    </div>
+    <div class="band band-a" style="margin-top:4px">Producción</div>
+    <div class="grid g2">
+      <div class="fg"><label>Lb producidas *</label>
+        <input type="number" id="mp-lb" step="0.1" oninput="calcRendMP()">
+      </div>
+      <div class="fg"><label>Rendimiento (Gal/Lb calculado)</label>
+        <input id="mp-rend" class="auto" readonly>
+      </div>
+    </div>
+    <div class="fg" style="margin-bottom:10px"><label>Observaciones</label><input id="mp-obs"></div>
+    <div class="btn-row">
+      <button class="btn btn-g" onclick="addManoProduccion()">+ Registrar producción</button>
+    </div>
+  </div>
+
+  <!-- TABLA BATCHES -->
+  <div class="card">
+    <div class="card-head"><div class="card-title">Batches de proceso registrados</div><button class="btn btn-sm btn-out" onclick="exportCSV('mano')">↓ CSV</button></div>
+    <div class="twrap"><table>
+      <thead><tr><th>Lote/Batch</th><th>Fecha</th><th>Losurdo (lb)</th><th>Providence (lb)</th><th>Total cuajada (lb)</th><th>Operador</th><th>Obs</th><th></th></tr></thead>
+      <tbody id="tb-mano"></tbody>
+    </table></div>
+  </div>
+
+  <!-- TABLA PRODUCCION DIA -->
+  <div class="card">
+    <div class="card-head"><div class="card-title">Producción diaria registrada</div><button class="btn btn-sm btn-out" onclick="exportCSV('manoprod')">↓ CSV</button></div>
+    <div class="twrap"><table>
+      <thead><tr><th>Lote día</th><th>Fecha</th><th>Lb queso mano</th><th>Rendimiento</th><th>Operador</th><th>Obs</th><th></th></tr></thead>
+      <tbody id="tb-manoprod"></tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- EMPAQUE CREMA (Producción)            -->
+<!-- ══════════════════════════════════════ -->
+<div id="pane-empcrema" class="pane">
+  <!-- EMPAQUE DIARIO -->
+  <div class="card">
+    <div class="card-head"><div class="card-title">📋 Registrar empaque diario de crema</div></div>
+    <div class="band band-b">Identificación</div>
+    <div class="grid g3">
+      <div class="fg"><label>Fecha de empaque</label><input type="date" id="ce-fecha"></div>
+      <div class="fg"><label>Lote de crema</label><select id="ce-lote"><option value="">-- Seleccionar lote --</option></select></div>
+      <div class="fg"><label>Operador</label><input id="ce-oper"></div>
+    </div>
+    <div class="band band-a" style="margin-top:4px">Libras empacadas</div>
+    <div style="border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-bottom:10px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 14px;background:#fff;align-items:end;">
+        <div class="fg">
+          <label>Total libras empacadas</label>
+          <input type="number" id="ce-total" step="0.1" style="font-weight:700;font-size:14px;border-color:var(--a2)" oninput="calcTotalCrema()">
+        </div>
+        <div class="fg">
+          <label>Stock restante (después de empacar)</label>
+          <input id="ce-stock-rest" class="auto" readonly>
+        </div>
+      </div>
+      <div style="background:var(--a1);padding:8px 14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:11px;color:var(--a);font-weight:600">Stock disponible del lote:</span>
+        <span id="ce-stock-disp" style="font-size:14px;font-weight:700;font-family:'IBM Plex Mono',monospace;color:var(--a)">— lb</span>
+      </div>
+    </div>
+    <div class="fg"><label>Observaciones</label><input id="ce-obs"></div>
+    <div class="btn-row"><button class="btn btn-g" onclick="addEmpaqueCrema()">+ Registrar empaque</button></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div class="card-title">Empaque diario de crema</div><button class="btn btn-sm btn-out" onclick="exportCSV('empcrema')">↓ CSV</button></div>
+    <div class="twrap"><table>
+      <thead><tr><th>Fecha</th><th>Lote</th><th>Lb empacadas</th><th>Operador</th><th>Obs</th><th></th></tr></thead>
+      <tbody id="tb-empcrema"></tbody>
+    </table></div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════ -->
+<!-- CREMA                                 -->
+<!-- ══════════════════════════════════════ -->
+<div id="pane-crema" class="pane">
+
+  <!-- RECEPCIÓN -->
+  <div class="card">
+    <div class="card-head"><div class="card-title">📦 Registrar recepción de crema</div></div>
+    <div class="band band-g">Identificación del TOTE</div>
+    <div class="grid g4">
+      <div class="fg"><label>Lote *</label><input id="cr-lote"></div>
+      <div class="fg"><label>Fecha de recibo *</label><input type="date" id="cr-fecha"></div>
+      <div class="fg"><label>Fecha de expiración *</label><input type="date" id="cr-expira"></div>
+      <div class="fg"><label>Proveedor</label><input id="cr-prov" value="Hiland Dairy Foods" readonly style="background:var(--bg);color:var(--muted)"></div>
+    </div>
+    <div class="grid g3">
+      <div class="fg"><label>Libras recibidas (TOTE) *</label><input type="number" id="cr-lb" step="0.1"></div>
+      <div class="fg"><label>Operador *</label>
+        <select id="cr-oper" style="text-transform:none">
+          <option value="">-- Seleccionar --</option>
+          <option value="RICARDO OROZCO">Ricardo Orozco</option>
+          <option value="ANTONIA AGUILAR">Antonia Aguilar</option>
+        </select>
+      </div>
+      <div class="fg"><label>Observaciones</label><input id="cr-obs"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-g" onclick="addCrema()">+ Registrar TOTE</button>
+      <button class="btn btn-out" onclick="limpiarCrema()">Limpiar</button>
+    </div>
+  </div>
+
+  <!-- STOCK ACTUAL -->
+  <div class="card">
+    <div class="card-head"><div class="card-title">Stock de crema disponible</div></div>
+    <div id="crema-stock-cards" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-bottom:4px;">
+      <div style="text-align:center;padding:20px;color:var(--muted);font-size:13px;grid-column:1/-1">Sin lotes registrados</div>
+    </div>
+  </div>
+
+  <!-- TABLAS -->
+  <div class="card">
+    <div class="card-head"><div class="card-title">TOTES recibidos</div><button class="btn btn-sm btn-out" onclick="exportCSV('crema')">↓ CSV</button></div>
+    <div class="twrap"><table>
+      <thead><tr><th>Lote</th><th>Fecha recibo</th><th>Expiración</th><th>Lb recibidas</th><th>Lb empacadas</th><th>Stock restante</th><th>Obs</th><th></th></tr></thead>
+      <tbody id="tb-crema"></tbody>
+    </table></div>
+  </div>
+
+
+</div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- RESUMEN                               -->
+<!-- ══════════════════════════════════════ -->
+<div id="pane-resumen" class="pane">
+  <!-- LECHE -->
+  <div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px;display:flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;background:var(--g);border-radius:50%;display:inline-block"></span>Leche</div>
+  <div class="metrics" style="grid-template-columns:repeat(4,1fr);margin-bottom:16px">
+    <div class="met"><div class="met-l">Tanques recibidos</div><div class="met-v" id="m1">0</div><div class="met-s">tanques de leche</div></div>
+    <div class="met"><div class="met-l">Total lb leche recibida</div><div class="met-v" id="m2">0</div><div class="met-s">libras netas</div></div>
+    <div class="met"><div class="met-l">Batches producidos</div><div class="met-v" id="m3">0</div><div class="met-s">Llanero + Freir</div></div>
+    <div class="met"><div class="met-l">Total lb queso (leche)</div><div class="met-v" id="m3b">0</div><div class="met-s">lb producidas</div></div>
+  </div>
+
+  <!-- CUAJADA -->
+  <div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px;display:flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;background:var(--a);border-radius:50%;display:inline-block"></span>Cuajada</div>
+  <div class="metrics" style="grid-template-columns:repeat(4,1fr);margin-bottom:16px">
+    <div class="met"><div class="met-l">Lotes cuajada</div><div class="met-v" id="m4a">0</div><div class="met-s">lotes registrados</div></div>
+    <div class="met"><div class="met-l">Stock cuajada disponible</div><div class="met-v" id="m4b">0</div><div class="met-s">libras en planta</div></div>
+    <div class="met"><div class="met-l">Prod. queso de mano</div><div class="met-v" id="m4">0</div><div class="met-s">batches</div></div>
+    <div class="met"><div class="met-l">Total lb queso mano</div><div class="met-v" id="m4c">0</div><div class="met-s">lb producidas</div></div>
+  </div>
+
+  <!-- CREMA -->
+  <div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px;display:flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;background:var(--b);border-radius:50%;display:inline-block"></span>Crema</div>
+  <div class="metrics" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px">
+    <div class="met"><div class="met-l">TOTES recibidos</div><div class="met-v" id="m5a">0</div><div class="met-s">lotes de crema</div></div>
+    <div class="met"><div class="met-l">Total lb recibidas</div><div class="met-v" id="m5b">0</div><div class="met-s">libras crema</div></div>
+    <div class="met"><div class="met-l">Stock disponible</div><div class="met-v" id="m5">0</div><div class="met-s">libras en planta</div></div>
+    <div class="met"><div class="met-l">Total lb empacadas</div><div class="met-v" id="m6">0</div><div class="met-s">libras empacadas</div></div>
+  </div>
+  <!-- REPORTE POR RANGO DE FECHAS -->
+  <div class="card">
+    <div class="card-head"><div class="card-title">📊 Reporte por rango de fechas</div></div>
+    <div class="grid g4" style="margin-bottom:12px">
+      <div class="fg"><label>Tipo de reporte</label>
+        <select id="rep-tipo" onchange="generarReporte()">
+          <option value="leche">🥛 Leche → Queso de leche</option>
+          <option value="cuajada">📦 Cuajada → Queso de mano</option>
+        </select>
+      </div>
+      <div class="fg"><label>Fecha desde</label><input type="date" id="rep-desde"></div>
+      <div class="fg"><label>Fecha hasta</label><input type="date" id="rep-hasta"></div>
+      <div class="fg" style="display:flex;align-items:flex-end">
+        <button class="btn btn-g" style="width:100%" onclick="generarReporte()">Generar reporte</button>
+      </div>
+    </div>
+    <div id="rep-resultado" style="display:none">
+      <!-- Métricas del reporte -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px" id="rep-metrics"></div>
+      <!-- Tabla por tanque -->
+      <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Detalle por tanque</div>
+      <div class="twrap">
+        <table id="rep-tabla">
+          <thead id="rep-thead"></thead>
+          <tbody id="rep-tbody"></tbody>
+          <tfoot id="rep-tfoot"></tfoot>
+        </table>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:8px;">
+        <button class="btn btn-out btn-sm" onclick="exportarReporte()">↓ Exportar CSV</button>
+      </div>
+    </div>
+    <div id="rep-empty" style="text-align:center;padding:20px;color:var(--muted);font-size:13px">Selecciona un rango de fechas y genera el reporte</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div class="card-title">Trazabilidad: tanque → producción</div></div>
+    <div id="tr-leche"><div style="text-align:center;padding:24px;color:var(--muted);font-size:13px">Sin datos</div></div>
+  </div>
+  <div class="card">
+    <div class="card-head"><div class="card-title">Trazabilidad: cuajada → queso de mano</div></div>
+    <div id="tr-mano"><div style="text-align:center;padding:24px;color:var(--muted);font-size:13px">Sin datos</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div class="card-title">🥛 Crema — balance por lote</div></div>
+    <div id="tr-crema"><div style="text-align:center;padding:24px;color:var(--muted);font-size:13px">Sin datos</div></div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+// ══════════════════════════════
+// STATE
+// ══════════════════════════════
+var TK=[], PR=[], CJ=[], QM=[], CR=[], CE=[];
+var pending=null, importedIds=new Set();
+
+function save(){
+  try{
+    localStorage.setItem('dc_tk',JSON.stringify(TK));
+    localStorage.setItem('dc_pr',JSON.stringify(PR));
+    localStorage.setItem('dc_cj',JSON.stringify(CJ));
+    localStorage.setItem('dc_qm',JSON.stringify(QM));
+    localStorage.setItem('dc_cr',JSON.stringify(CR));
+    localStorage.setItem('dc_ce',JSON.stringify(CE));
+    localStorage.setItem('dc_mp',JSON.stringify(MP));
+    localStorage.setItem('dc_ids',JSON.stringify([...importedIds]));
+  }catch(e){}
+}
+function load(){
+  try{
+    TK=JSON.parse(localStorage.getItem('dc_tk')||'[]');
+    PR=JSON.parse(localStorage.getItem('dc_pr')||'[]');
+    CJ=JSON.parse(localStorage.getItem('dc_cj')||'[]');
+    QM=JSON.parse(localStorage.getItem('dc_qm')||'[]');
+    CR=JSON.parse(localStorage.getItem('dc_cr')||'[]');
+    CE=JSON.parse(localStorage.getItem('dc_ce')||'[]');
+    MP=JSON.parse(localStorage.getItem('dc_mp')||'[]');
+    importedIds=new Set(JSON.parse(localStorage.getItem('dc_ids')||'[]'));
+  }catch(e){}
+}
+
+// ══════════════════════════════
+// UTILS
+// ══════════════════════════════
+const fmtD=d=>d?new Date(d+'T12:00:00').toLocaleDateString('es',{day:'2-digit',month:'2-digit',year:'2-digit'}):'-';
+const today=()=>new Date().toISOString().split('T')[0];
+const setDef=id=>{const e=document.getElementById(id);if(e&&!e.value)e.value=today();};
+const n=v=>isNaN(+v)||v===''?0:+v;
+const fmt=v=>v?Number(v).toLocaleString('es',{maximumFractionDigits:2}):'-';
+
+function showAlert(id,msg,ms=4500){const el=document.getElementById(id);el.textContent=msg;el.classList.add('show');if(ms)setTimeout(()=>el.classList.remove('show'),ms);}
+function hideAlerts(){['alert-ok','alert-err','alert-info'].forEach(id=>{var e=document.getElementById(id);if(e){e.style.display='none';e.classList.remove('show');}});}
+
+// ══════════════════════════════
+// TABS
+// ══════════════════════════════
+// Restore Gmail token if saved and not expired (tokens last 1 hour)
+(()=>{
+  const t=localStorage.getItem('gmail_token');
+  const tTime=+localStorage.getItem('gmail_token_time')||0;
+  const expired=Date.now()-tTime > 55*60*1000; // 55 min
+  if(t&&!expired){
+    gmailToken=t;
+    updateGmailAuthUI(true);
+  } else {
+    localStorage.removeItem('gmail_token');
+    localStorage.removeItem('gmail_token_time');
+    updateGmailAuthUI(false);
+  }
+})();
+
+function goTab(name){
+  document.querySelectorAll('.ntab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));
+  event.target.classList.add('on');
+  document.getElementById('pane-'+name).classList.add('on');
+  if(name==='produccion') fillLTSelect();
+  if(name==='mano'){ fillCuajadaChecks(); renderMano(); }
+  if(name==='balance') renderBalance();
+  if(name==='cuajada'){ renderCuajada(); renderCuajadaBalance(); }
+  if(name==='mano'){ fillCuajadaChecks(); renderMano(); renderManoProduccion(); fillLoteMPSelect(); }
+  if(name==='crema'){ fillCremaLoteSelect(); renderCrema(); }
+  if(name==='empcrema'){ fillCremaLoteSelect(); renderEmpaqueCrema(); }
+  if(name==='tanques'){ }
+  if(name==='inventario'){ renderInventario(); }
+  if(name==='resumen'){
+    renderResumen();
+    // Set default date range: first day of current month to today
+    const hoy=new Date();
+    const primerDia=new Date(hoy.getFullYear(),hoy.getMonth(),1).toISOString().split('T')[0];
+    const hoyStr=hoy.toISOString().split('T')[0];
+    const desde=document.getElementById('rep-desde');
+    const hasta=document.getElementById('rep-hasta');
+    if(desde&&!desde.value) desde.value=primerDia;
+    if(hasta&&!hasta.value) hasta.value=hoyStr;
+  }
+}
+
+// ══════════════════════════════
+// CALC HELPERS (form)
+// ══════════════════════════════
+function calcGalones(){
+  const pr=n(document.getElementById('tl-precibido').value);
+  const pe=n(document.getElementById('tl-penviado').value);
+  if(pr>0){
+    document.getElementById('tl-galones').value=(pr/8.6).toFixed(2);
+  }
+  if(pr>0&&pe>0){
+    document.getElementById('tl-varianza').value=(pr-pe).toFixed(0);
+  }
+}
+
+function rendColor(tipo, rend){
+  const r=parseFloat(rend)||0;
+  if(tipo==='Freir'){
+    if(r>1.055) return {bg:'#f87171',color:'#fff',label:'Alto'};
+    if(r>=1.01)  return {bg:'#fbbf24',color:'#fff',label:'Normal'};
+    return                {bg:'#4ade80',color:'#166534',label:'Óptimo'};
+  } else { // Llanero
+    if(r>1.17)  return {bg:'#f87171',color:'#fff',label:'Alto'};
+    if(r>=1.14) return {bg:'#fbbf24',color:'#fff',label:'Normal'};
+    return               {bg:'#4ade80',color:'#166534',label:'Óptimo'};
+  }
+}
+
+function calcTotalQueso(){
+  const p=+document.getElementById('p-porcionado').value||0;
+  const b=+document.getElementById('p-bloques').value||0;
+  const bp=+document.getElementById('p-bajopeso').value||0;
+  const r=+document.getElementById('p-recortes').value||0;
+  const total=p+b+bp+r;
+  const recTot=bp+r;
+  document.getElementById('p-lbqueso').value=total.toFixed(1);
+  document.getElementById('p-recortes-total').textContent=recTot.toFixed(1)+' lb';
+  // Trigger rendimiento recalc
+  const used=+document.getElementById('p-gusados').value||0;
+  const rendEl=document.getElementById('p-rend');
+  const tipo=document.getElementById('p-tipo')?.value||'Llanero';
+  if(rendEl&&total>0&&used>0){
+    const r=(used/total).toFixed(3);
+    rendEl.value=r;
+    const rc=rendColor(tipo,r);
+    rendEl.style.background=rc.bg;
+    rendEl.style.color=rc.color;
+    rendEl.style.fontWeight='700';
+    rendEl.style.borderColor=rc.bg;
+  } else if(rendEl){
+    rendEl.value='';
+    rendEl.style.background='';rendEl.style.color='';rendEl.style.fontWeight='';rendEl.style.borderColor='';
+  }
+}
+
+function buildLote(){
+  var julian=document.getElementById('p-julian').value;
+  var batch=document.getElementById('p-batch').value;
+  var fecha=document.getElementById('p-fecha').value;
+  // Get year from fecha or current year
+  var year=fecha?fecha.substring(2,4):new Date().getFullYear().toString().substring(2);
+  document.getElementById('p-ano').textContent=year;
+  if(julian&&batch&&year){
+    document.getElementById('p-lote').value=julian+batch+'/'+year;
+  } else {
+    document.getElementById('p-lote').value='';
+  }
+}
+
+function buildLoteMano(){
+  var julian=document.getElementById('m-julian').value;
+  var batch=document.getElementById('m-batch').value;
+  var fecha=document.getElementById('m-fecha').value;
+  var year=fecha?fecha.substring(2,4):new Date().getFullYear().toString().substring(2);
+  document.getElementById('m-ano').textContent=year;
+  document.getElementById('m-lote').value=(julian&&batch&&year)?julian+batch+'/'+year:'';
+  // Also update mp-ano
+  var mpAno=document.getElementById('mp-ano');
+  if(mpAno&&!mpAno.textContent) mpAno.textContent=year;
+}
+
+function fillLoteMPSelect(){
+  var sel=document.getElementById('mp-lote-sel');
+  if(!sel) return;
+  // Get unique day lotes from QM batches (e.g. 100A/26 → 100/26)
+  var lotesDelDia={};
+  QM.forEach(function(q){
+    if(!q.lote) return;
+    // Convert 100A/26 to 100/26
+    var base=q.lote.replace(/[A-Da-d]\//, '/');
+    if(!lotesDelDia[base]) lotesDelDia[base]={totalCuaj:0,fecha:q.fecha,batches:[]};
+    lotesDelDia[base].totalCuaj+=(q.totalCuaj||0);
+    lotesDelDia[base].batches.push(q.lote);
+  });
+  // Filter out lotes already in MP
+  var yaRegistrados=MP.map(function(m){return m.lote;});
+  var disponibles=Object.keys(lotesDelDia).filter(function(l){return yaRegistrados.indexOf(l)<0;});
+  sel.innerHTML='<option value="">-- Seleccionar lote --</option>'+
+    disponibles.map(function(l){
+      var info=lotesDelDia[l];
+      return'<option value="'+l+'">'+l+' · '+info.batches.length+' batch(es) · '+info.totalCuaj.toFixed(1)+' lb cuajada</option>';
+    }).join('');
+}
+
+function onSelectLoteMP(){
+  var lote=document.getElementById('mp-lote-sel').value;
+  if(!lote){
+    document.getElementById('mp-cuaj-total').value='';
+    document.getElementById('mp-rend').value='';
+    return;
+  }
+  var base=lote;
+  var totalCuaj=QM.filter(function(q){
+    return q.lote&&q.lote.replace(/[A-Da-d]\//, '/')===base;
+  }).reduce(function(s,q){return s+(q.totalCuaj||0);},0);
+  document.getElementById('mp-cuaj-total').value=totalCuaj.toFixed(1)+' lb';
+  calcRendMP();
+}
+
+function calcRendMP(){
+  var lote=document.getElementById('mp-lote-sel')?document.getElementById('mp-lote-sel').value:'';
+  var lb=+document.getElementById('mp-lb').value||0;
+  if(!lote||!lb){document.getElementById('mp-rend').value='';return;}
+  var totalCuaj=QM.filter(function(q){
+    return q.lote&&q.lote.replace(/[A-Da-d]\//, '/')===lote;
+  }).reduce(function(s,q){return s+(q.totalCuaj||0);},0);
+  var rend=totalCuaj>0&&lb>0?(totalCuaj/lb).toFixed(3):'';
+  document.getElementById('mp-rend').value=rend;
+}
+
+// Set current year on load
+(function(){
+  var y=new Date().getFullYear().toString().substring(2);
+  var el=document.getElementById('p-ano');if(el) el.textContent=y;
+  var em=document.getElementById('m-ano');if(em) em.textContent=y;
+  var emp=document.getElementById('mp-ano');if(emp) emp.textContent=y;
+})();
+
+function calcRestante(){
+  const lt=document.getElementById('p-lt').value;
+  const t=TK.find(x=>x.lt===lt);
+  if(!t) return;
+  // Total galones del tanque
+  const totalGal=t.galones||0;
+  // Galones ya usados en batches anteriores del mismo LT
+  const yaUsados=PR.filter(p=>p.lt===lt).reduce((s,p)=>s+p.gusados,0);
+  // Galones disponibles para este batch
+  const disponibles=totalGal-yaUsados;
+  document.getElementById('p-gdis').value=disponibles.toFixed(2);
+  const used=n(document.getElementById('p-gusados').value);
+  const restante=disponibles-used;
+  document.getElementById('p-grestantes').value=restante.toFixed(2);
+  const restEl=document.getElementById('p-grestantes');
+  if(restante<0){
+    restEl.style.color='var(--dark)';
+    restEl.style.background='var(--dark1)';
+    restEl.title='⚠️ Superando galones disponibles del tanque';
+  } else {
+    restEl.style.color='var(--g)';
+    restEl.style.background='';
+    restEl.title='';
+  }
+  const lb=n(document.getElementById('p-lbqueso').value);
+  if(used>0&&lb>0){
+    const r=(used/lb).toFixed(3);
+    const tipo=document.getElementById('p-tipo')?.value||'Llanero';
+    const rendEl=document.getElementById('p-rend');
+    if(rendEl){
+      rendEl.value=r;
+      const rc=rendColor(tipo,r);
+      rendEl.style.background=rc.bg;rendEl.style.color=rc.color;rendEl.style.fontWeight='700';rendEl.style.borderColor=rc.bg;
+    }
+  }
+}
+
+// ══════════════════════════════
+// GMAIL
+// ══════════════════════════════
+var GMAIL_CLIENT_ID='408542588054-9vmts5pdhouj8lvlfitqrmuofbq2c6os.apps.googleusercontent.com';
+var gmailToken=null;
+
+function authGmail(){
+  if(typeof google==='undefined'||!google.accounts){
+    showAlert('alert-err','⚠️ Error cargando Google. Recarga la página e intenta de nuevo.');return;
+  }
+  const client=google.accounts.oauth2.initTokenClient({
+    client_id:GMAIL_CLIENT_ID,
+    scope:'https://www.googleapis.com/auth/gmail.readonly',
+    prompt:'consent',
+    callback:(resp)=>{
+      if(resp.error){showAlert('alert-err','⚠️ Error autorizando Gmail: '+resp.error);return;}
+      gmailToken=resp.access_token;
+      localStorage.setItem('gmail_token',gmailToken);
+      localStorage.setItem('gmail_token_time',Date.now());
+      updateGmailAuthUI(true);
+      showAlert('alert-ok','✅ Gmail autorizado. Ya puedes buscar correos.');
+    }
+  });
+  client.requestAccessToken();
+}
+
+function logoutGmail(){
+  gmailToken=null;
+  localStorage.removeItem('gmail_token');
+  localStorage.removeItem('gmail_token_time');
+  updateGmailAuthUI(false);
+}
+
+function updateGmailAuthUI(authorized){
+  const authBtn=document.getElementById('btn-gmail-auth');
+  const logoutBtn=document.getElementById('btn-gmail-logout');
+  const status=document.getElementById('gmail-auth-status');
+  if(authorized){
+    if(authBtn) authBtn.style.display='none';
+    if(logoutBtn) logoutBtn.style.display='';
+    if(status){status.textContent='✓ Gmail autorizado (dcmilklab@gmail.com)';status.style.color='var(--g)';}
+  } else {
+    if(authBtn) authBtn.style.display='';
+    if(logoutBtn) logoutBtn.style.display='none';
+    if(status){status.textContent='Sin autorizar';status.style.color='var(--muted)';}
+  }
+}
+
+async function buscarCorreosGmail(token){
+  const query=encodeURIComponent('from:no-reply@dairy.com subject:"DDCMM Manifest" has:attachment after:'+getLastImportedDate().replace(/\//g,'-'));
+  const resp=await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages?q='+query+'&maxResults=50',{
+    headers:{Authorization:'Bearer '+token}
+  });
+  if(!resp.ok) throw new Error('Gmail '+resp.status);
+  const d=await resp.json();
+  if(!d.messages||!d.messages.length) return [];
+
+  // Get full details for each message including attachments
+  const details=await Promise.all(d.messages.slice(0,20).map(async function(m){
+    const r=await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/'+m.id+'?format=full',{
+      headers:{Authorization:'Bearer '+token}
+    });
+    const md=await r.json();
+    const headers=md.payload?md.payload.headers||[]:[];
+    const subject=(headers.find(function(h){return h.name==='Subject';})||{}).value||'';
+    const from=(headers.find(function(h){return h.name==='From';})||{}).value||'';
+    const date=(headers.find(function(h){return h.name==='Date';})||{}).value||'';
+
+    // Find PDF attachment recursively in parts
+    function findPDF(parts){
+      if(!parts) return null;
+      for(var i=0;i<parts.length;i++){
+        var p=parts[i];
+        if(p.mimeType==='application/pdf'||( p.filename&&p.filename.toLowerCase().endsWith('.pdf'))){
+          return {filename:p.filename, attachmentId:p.body?p.body.attachmentId:''};
+        }
+        if(p.parts){
+          var found=findPDF(p.parts);
+          if(found) return found;
+        }
+      }
+      return null;
+    }
+
+    var allParts=[md.payload];
+    if(md.payload&&md.payload.parts) allParts=allParts.concat(md.payload.parts);
+    var att=findPDF(md.payload?md.payload.parts:null);
+
+    var dateStr='';
+    try{ dateStr=new Date(date).toISOString().split('T')[0]; }catch(e){ dateStr=date.substring(0,10); }
+
+    return {
+      id:m.id,
+      subject:subject,
+      from:from,
+      date:dateStr,
+      attachmentName:att?att.filename:'manifest.pdf',
+      attachmentId:att?att.attachmentId:''
+    };
+  }));
+
+  return details.filter(function(e){ return e.subject&&!e.subject.includes('Arrival'); });
+}
+
+async function getAttachmentGmail(token,messageId,attachmentId){
+  // If no attachmentId, get the full message and find the attachment
+  if(!attachmentId){
+    var msgResp=await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/'+messageId+'?format=full',{
+      headers:{Authorization:'Bearer '+token}
+    });
+    if(!msgResp.ok) throw new Error('Message fetch '+msgResp.status);
+    var msg=await msgResp.json();
+    function findAtt(parts){
+      if(!parts) return null;
+      for(var i=0;i<parts.length;i++){
+        var p=parts[i];
+        if((p.mimeType==='application/pdf'||( p.filename&&p.filename.toLowerCase().endsWith('.pdf')))&&p.body&&p.body.attachmentId){
+          return p.body.attachmentId;
+        }
+        if(p.parts){var f=findAtt(p.parts);if(f)return f;}
+      }
+      return null;
+    }
+    attachmentId=findAtt(msg.payload?msg.payload.parts:null);
+    if(!attachmentId) throw new Error('No se encontró el adjunto PDF en el correo');
+  }
+
+  var resp=await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/'+messageId+'/attachments/'+attachmentId,{
+    headers:{Authorization:'Bearer '+token}
+  });
+  if(!resp.ok) throw new Error('Attachment '+resp.status);
+  var d=await resp.json();
+  // Gmail returns URL-safe base64, convert to standard base64
+  return d.data.replace(/-/g,'+').replace(/_/g,'/');
+}
+
+function getLastImportedDate(){
+  // Start date: April 1, 2026 (minimum)
+  const START='2026/04/01';
+  if(!TK.length) return START;
+  // Find most recent fecha_recibido among imported tanques
+  const fechas=TK.map(t=>t.fecha_recibido||t.fecha_llegada).filter(Boolean).sort();
+  const last=fechas[fechas.length-1];
+  if(!last) return START;
+  // Use whichever is later: start date or last imported
+  const lastFmt=last.replace(/-/g,'/');
+  return lastFmt>START?lastFmt:START;
+}
+
+async function buscarCorreos(){
+  const btn=document.getElementById('btn-gmail');
+  hideAlerts(); btn.disabled=true;
+  document.getElementById('gmail-spin').classList.add('show');
+  document.getElementById('email-list').innerHTML='';
+  document.getElementById('gstatus').textContent='Buscando...';
+  try{
+    const emails=await buscarCorreosGmail(gmailToken);
+    document.getElementById('gmail-spin').classList.remove('show');
+    if(!emails.length){document.getElementById('gstatus').textContent='Sin manifiestos nuevos';showAlert('alert-info','ℹ️ No se encontraron manifiestos nuevos desde el '+getLastImportedDate()+'.');btn.disabled=false;return;}
+    document.getElementById('gstatus').textContent=emails.length+' manifiesto(s) nuevo(s)';
+    renderEmails(emails);
+  }catch(err){
+    document.getElementById('gmail-spin').classList.remove('show');
+    document.getElementById('gstatus').textContent='Error';
+    if(err.message.includes('401')||err.message.includes('403')){
+      gmailToken=null;localStorage.removeItem('gmail_token');localStorage.removeItem('gmail_token_time');
+      updateGmailAuthUI(false);
+      showAlert('alert-err','⚠️ Sesión expirada. Autoriza Gmail de nuevo.');
+      btn.disabled=false; return;
+    }
+    showAlert('alert-err','⚠️ Error: '+err.message);
+  }
+  btn.disabled=false;
+}
+
+function getLTFromSubject(subject){
+  // Extract LT# from subject like "DDCMM Manifest Bynum Transport 1344 2026-04-15 - 0102053541-Dairy..."
+  // The ticket number is after the last " - " before "-Dairy"
+  if(!subject) return null;
+  var m=subject.match(/(\d{10})-Dairy/i);
+  return m?m[1]:null;
+}
+
+function renderEmails(emails){
+  const list=document.getElementById('email-list');
+
+  // Filter: not imported by Gmail AND not already in TK (by ticket or LT#)
+  const nuevos=emails.filter(e=>{
+    if(importedIds.has(e.id)) return false;
+    // Check if ticket from subject already exists in TK
+    const ticket=getLTFromSubject(e.subject);
+    if(ticket&&TK.find(t=>t.ticket===ticket||t.lt===ticket)) return false;
+    return true;
+  });
+
+  const yaEnSistema=emails.length-nuevos.length;
+
+  if(!nuevos.length){
+    list.innerHTML=`<div style="text-align:center;padding:16px;font-size:13px;color:var(--g);background:var(--g1);border-radius:6px;margin-top:10px;">
+      ✓ Todos los manifiestos encontrados ya están en el sistema (${yaEnSistema} en total).
+    </div>`;
+    document.getElementById('gstatus').textContent='Sin manifiestos nuevos';
+    return;
+  }
+
+  document.getElementById('gstatus').textContent=`${nuevos.length} manifiesto(s) nuevo(s)${yaEnSistema?' · '+yaEnSistema+' ya en el sistema':''}`;
+
+  // Store emails globally for access by index
+  window._pendingEmails = nuevos;
+  list.innerHTML=nuevos.map((e,idx)=>`
+    <div class="eitem" id="em-${e.id}">
+      <div class="emeta">
+        <div class="esubj">📎 ${e.subject||'Sin asunto'}</div>
+        <div class="efrom">${e.from||''} · ${e.attachmentName||'adjunto.pdf'}</div>
+      </div>
+      <div class="edate">${fmtD(e.date)}</div>
+      <div><button class="btn btn-sm btn-g" onclick="importarEmailIdx(${idx})">↓ Importar PDF</button></div>
+    </div>`
+  ).join('');
+}
+
+function importarEmailIdx(idx){
+  var email=window._pendingEmails&&window._pendingEmails[idx];
+  if(!email){alert('Error: no se encontró el correo');return;}
+  importarEmail(email);
+}
+
+async function importarEmail(email){
+  hideAlerts();
+  document.getElementById('pdf-spin').classList.add('show');
+  var extBox2=document.getElementById('ext-box');if(extBox2)extBox2.classList.remove('show');
+  try{
+    const token=gmailToken||localStorage.getItem('gmail_token');
+    if(!token) throw new Error('Sin autorización Gmail — autoriza primero');
+    const b64=await getAttachmentGmail(token,email.id,email.attachmentId);
+    const extracted=await extractFromBase64(b64);
+    extracted._emailId=email.id; extracted._source='Gmail';
+    pending=extracted; showExtracted(extracted);
+  }catch(err){
+    document.getElementById('pdf-spin').classList.remove('show');
+    showAlert('alert-err','⚠️ Error al importar: '+err.message);
+  }
+}
+
+// ══════════════════════════════
+// PDF
+// ══════════════════════════════
+function toB64(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=()=>rej(new Error('No se pudo leer'));r.readAsDataURL(file);});}
+function onDrop(e){e.preventDefault();document.getElementById('dropzone').classList.remove('drag');const f=e.dataTransfer.files[0];if(f&&f.type==='application/pdf')onPDFFile(f);}
+
+
+async function onPDFFile(file){
+  if(!file)return; hideAlerts();
+  document.getElementById('pdf-spin').classList.add('show');
+  var extBox2=document.getElementById('ext-box');if(extBox2)extBox2.classList.remove('show');
+  try{
+    const b64=await toB64(file);
+    const extracted=await extractPDF(b64);
+    extracted._source='PDF manual'; pending=extracted; showExtracted(extracted);
+  }catch(err){document.getElementById('pdf-spin').classList.remove('show');showAlert('alert-err','⚠️ '+err.message);}
+}
+
+
+async function extractPDF(b64){ return await extractFromBase64(b64); }
+
+function showExtracted(d){
+  document.getElementById('pdf-spin').classList.remove('show');
+  const fields=[
+    ['Lote (LT #)',d.lt_numero||'-'],
+    ['Ticket',d.ticket||'-'],
+    ['Fecha de llegada',d.fecha_llegada?fmtD(d.fecha_llegada):'-'],
+    ['Hora de llegada',d.hora_llegada||'-'],
+    ['Fecha de recibido',d.fecha_recibido?fmtD(d.fecha_recibido):'-'],
+    ['Hora de recibido',d.hora_recibido||'-'],
+    ['Recibe',d.recibe||'-'],
+    ['Proveedor',d.proveedor||'-'],
+    ['Peso enviado (lb)',d.peso_enviado?(+d.peso_enviado).toLocaleString():'-'],
+    ['Peso recibido (lb)',d.peso_recibido?(+d.peso_recibido).toLocaleString():'-'],
+    ['Diferencia (lb)',d.varianza?(+d.varianza).toLocaleString():'-'],
+    ['Galones disponibles',d.galones?(+d.galones).toLocaleString():'-'],
+    ['Fuente',d._source||'-'],
+  ];
+  document.getElementById('ext-grid').innerHTML=fields.map(([l,v])=>
+    `<div class="ext-field"><div class="ext-label">${l}</div><div class="ext-value">${v}</div></div>`
+  ).join('');
+  var extBox=document.getElementById('ext-box');if(extBox)extBox.classList.add('show');
+  document.getElementById('ext-box').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function confirmar(){
+  if(!pending)return;
+  const d=pending;
+  // Duplicate LT# check for PDF/Gmail imports
+  const ltNum=d.lt_numero||d.manifest||'';
+  if(ltNum&&TK.find(t=>t.lt===ltNum)){
+    showAlert('alert-err','⚠️ Ya existe un tanque con el Lote LT# '+ltNum+'. No se registró duplicado.');
+    var extBox2=document.getElementById('ext-box');if(extBox2)extBox2.classList.remove('show');
+    pending=null; return;
+  }
+  TK.push({lt:ltNum,ticket:d.ticket||'',
+    status:'complete',
+    driver:d.driver||'', tanker:d.tanker||'',
+    temp:null, qa:null,
+    audit:[{ts:new Date().toISOString(),action:'Importado desde PDF/Gmail',user:'Sistema'}],
+    fecha_llegada:d.fecha_llegada||'',hora_llegada:d.hora_llegada||'',
+    fecha_recibido:d.fecha_recibido||'',hora_recibido:d.hora_recibido||'',
+    recibe:d.recibe||'',prov:'Dairy Farmers of America',
+    penviado:d.peso_enviado||0,precibido:d.peso_recibido||0,
+    varianza:d.varianza||0,galones:d.galones||0,
+    obs:'',source:d._source||'PDF'});
+  if(d._emailId){
+    importedIds.add(d._emailId);
+    const el=document.getElementById('em-'+d._emailId);
+    if(el){el.classList.add('done');const b=el.querySelector('button');if(b)b.outerHTML='<span class="badge bg">✓ Importado</span>';}
+  }
+  save(); renderTanques();
+  var extBox2=document.getElementById('ext-box');if(extBox2)extBox2.classList.remove('show');
+  showAlert('alert-ok','✅ Tanque registrado desde '+(d._source||'PDF')+'.');
+  pending=null;
+}
+function cancelar(){pending=null;var extBox2=document.getElementById('ext-box');if(extBox2)extBox2.classList.remove('show');}
+
+// ══════════════════════════════
+// TANQUE MANUAL
+// ══════════════════════════════
+function addTanque(){
+  setDef('tl-fllegada'); setDef('tl-frecibido');
+  const lt=document.getElementById('tl-lt').value.trim();
+  if(!lt){alert('Ingresa el Lote (LT #)');return;}
+  const pr=n(document.getElementById('tl-precibido').value);
+  const pe=n(document.getElementById('tl-penviado').value);
+  TK.push({lt,ticket:document.getElementById('tl-tk').value,
+    fecha_llegada:document.getElementById('tl-fllegada').value,hora_llegada:document.getElementById('tl-hllegada').value,
+    fecha_recibido:document.getElementById('tl-frecibido').value,hora_recibido:document.getElementById('tl-hrecibido').value,
+    recibe:document.getElementById('tl-recibe').value,prov:document.getElementById('tl-prov').value,
+    penviado:pe,precibido:pr,varianza:pr-pe,galones:pr>0?+(pr/8.6).toFixed(2):0,
+    obs:document.getElementById('tl-obs').value,source:'Manual'});
+  save(); renderTanques(); renderQueue();
+  // Select the new tank in the queue
+  var newIdx=TK.length-1;
+  setTimeout(function(){selectTanque(newIdx);},100);
+  limpiarTanque();
+}
+function limpiarTanque(){
+  ['tl-lt','tl-tk','tl-fllegada','tl-hllegada','tl-frecibido','tl-hrecibido','tl-penviado','tl-precibido','tl-varianza','tl-galones','tl-obs'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+  document.getElementById('tl-recibe').value='';
+}
+function delTK(i){if(confirm('¿Eliminar este tanque?')){TK.splice(i,1);save();renderTanques();renderProd();}}
+function renderTanques(){
+  const tb=document.getElementById('tb-tanques');
+  if(!tb) return;
+  if(!TK.length){tb.innerHTML='<tr class="empty"><td colspan="15">Sin tanques registrados</td></tr>';return;}
+  const srcB=s=>s==='Gmail'?'<span class="badge bgmail">Gmail</span>':s==='Manual'?'<span class="badge bman">Manual</span>':'<span class="badge bpdf">PDF</span>';
+  tb.innerHTML=TK.map((t,i)=>{
+    const cerrado=t.cerrado?'<span style="font-size:10px;color:var(--g)">✓</span>':'';
+    return`<tr>
+      <td>${srcB(t.source||'Manual')}</td>
+      <td><span class="badge bg">${t.lt}</span></td>
+      <td style="font-family:'IBM Plex Mono',monospace;font-size:11px">${t.ticket||'-'}</td>
+      <td>${fmtD(t.fecha_llegada)}</td>
+      <td>${t.hora_llegada||'-'}</td>
+      <td>${fmtD(t.fecha_recibido)}</td>
+      <td>${t.hora_recibido||'-'}</td>
+      <td>${t.recibe||'-'}</td>
+      <td style="font-family:'IBM Plex Mono',monospace">${Number(t.penviado||0).toLocaleString()}</td>
+      <td style="font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--g)">${Number(t.precibido||0).toLocaleString()}</td>
+      <td style="font-family:'IBM Plex Mono',monospace;color:${(t.varianza||0)<0?'var(--dark)':'var(--text)'}">${Number(t.varianza||0).toLocaleString()}</td>
+      <td style="font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--b)">${Number(t.galones||0).toLocaleString()}</td>
+      <td>${t.prov||'-'}</td>
+      <td style="font-size:11px">${t.obs||'-'}</td>
+      <td>${cerrado}<button class="btn btn-sm btn-del" onclick="delTK(${i})">✕</button></td>
+    </tr>`;
+  }).join('');
+}
+
+// ══════════════════════════════
+// PRODUCCIÓN DIARIA
+// ══════════════════════════════
+function fillLTSelect(){
+  const sel=document.getElementById('p-lt');
+  sel.innerHTML='<option value="">-- Seleccionar LT# --</option>'+
+    TK.map(t=>`<option value="${t.lt}">${t.lt} · ${fmtD(t.fecha_recibido)} · ${t.galones?Number(t.galones).toLocaleString():0} gal</option>`).join('');
+  sel.onchange=()=>{
+    const t=TK.find(x=>x.lt===sel.value);
+    if(t){
+      const yaUsados=PR.filter(p=>p.lt===t.lt).reduce((s,p)=>s+p.gusados+p.gperdidos,0);
+      document.getElementById('p-gdis').value=(t.galones-yaUsados).toFixed(2);
+    } else document.getElementById('p-gdis').value='';
+  };
+}
+
+function addProduccion(){
+  setDef('p-fecha');
+  const lote=document.getElementById('p-lote').value.trim();
+  const lt=document.getElementById('p-lt').value;
+  const fecha=document.getElementById('p-fecha').value;
+  const gusados=n(document.getElementById('p-gusados').value);
+  const lbqueso=n(document.getElementById('p-lbqueso').value);
+  const batch=document.getElementById('p-batch').value;
+  const julian=document.getElementById('p-julian').value;
+  const oper=document.getElementById('p-oper').value.trim();
+  const tipo=document.getElementById('p-tipo').value;
+  const missing=[];
+  if(!julian) missing.push('Día juliano');
+  if(!batch) missing.push('Batch (A/B/C/D)');
+  if(!lote) missing.push('Lote de producción');
+  if(!fecha) missing.push('Fecha de producción');
+  if(!lt) missing.push('Lote de leche (LT#)');
+  if(!oper) missing.push('Operador');
+  if(!gusados) missing.push('Galones usados');
+  if(!tipo) missing.push('Tipo de queso');
+  if(!(+document.getElementById('p-moldes').value)) missing.push('Número de moldes');
+  if(missing.length){alert('Campos obligatorios faltantes:\n• '+missing.join('\n• '));return;}
+  // Duplicate lote check
+  if(PR.find(p=>p.lote===lote)){alert('⚠️ Ya existe un lote de producción '+lote+'.\nNo se puede duplicar.');return;}
+  // Validate galones don't exceed available
+  const tSelec=TK.find(x=>x.lt===lt);
+  if(tSelec){
+    const yaUsados=PR.filter(p=>p.lt===lt).reduce((s,p)=>s+p.gusados,0);
+    const disponibles=Math.max(0,(tSelec.galones||0)-yaUsados);
+    if(gusados>disponibles+0.01){
+      alert('⚠️ Los galones ingresados ('+gusados.toLocaleString()+') superan los disponibles del tanque ('+disponibles.toFixed(1)+' gal).\nAjusta la cantidad.');
+      return;
+    }
+  }
+  const gdis=n(document.getElementById('p-gdis').value);
+  const grestantes=gdis-gusados;
+  const rend=lbqueso>0?(gusados/lbqueso).toFixed(3):0;
+  const moldes=+document.getElementById('p-moldes').value||0;
+  const porcionado=+document.getElementById('p-porcionado').value||0;
+  const bloques=+document.getElementById('p-bloques').value||0;
+  const bajopeso=+document.getElementById('p-bajopeso').value||0;
+  const recortes=+document.getElementById('p-recortes').value||0;
+  PR.push({lote,fecha,lt,batch,oper,
+    gdis,gusados,gperdidos:0,grestantes,tipo,
+    lbqueso,moldes,porcionado,bloques,bajopeso,recortes,recortesTot:bajopeso+recortes,
+    rend,obs:document.getElementById('p-obs').value});
+  save(); renderProd(); renderTanques();
+  limpiarProd();
+}
+function limpiarProd(){
+  ['p-lote','p-julian','p-oper','p-gusados','p-grestantes','p-lbqueso','p-moldes','p-porcionado','p-bloques','p-bajopeso','p-recortes','p-rend','p-obs'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+  document.getElementById('p-fecha').value='';
+  document.getElementById('p-lt').value='';
+  document.getElementById('p-batch').value='';
+  var y=new Date().getFullYear().toString().substring(2);
+  var el=document.getElementById('p-ano');if(el)el.textContent=y;
+  document.getElementById('p-gdis').value='';
+  const rt=document.getElementById('p-recortes-total');if(rt)rt.textContent='0 lb';
+}
+function delPR(i){if(confirm('¿Eliminar?')){PR.splice(i,1);save();renderProd();}}
+function renderProd(){
+  const tb=document.getElementById('tb-prod');
+  if(!PR.length){tb.innerHTML='<tr class="empty"><td colspan="18">Sin batches registrados</td></tr>';return;}
+  tb.innerHTML=PR.map((p,i)=>{
+
+    const tipoB=p.tipo==='Llanero'?'<span class="badge bg">Llanero</span>':'<span class="badge ba">Freir</span>';
+    return`<tr>
+      <td><span class="badge bb">${p.lote}</span></td>
+      <td>${fmtD(p.fecha)}</td>
+      <td><span class="badge bg">${p.lt}</span></td>
+      <td>${p.batch||'-'}</td><td>${p.oper||'-'}</td>
+      <td>${Number(p.gdis).toLocaleString()}</td>
+      <td style="font-weight:600">${Number(p.gusados).toLocaleString()}</td>
+      <td style="font-weight:600;color:var(--b)">${Number(p.grestantes||0).toFixed(2)}</td>
+      <td>${tipoB}</td>
+      <td style="font-weight:600;font-family:'IBM Plex Mono',monospace">${p.moldes||0}</td>
+      <td style="color:var(--g)">${p.porcionado||0}</td>
+      <td style="color:var(--b)">${p.bloques||0}</td>
+      <td style="color:var(--a)">${p.bajopeso||0}</td>
+      <td style="color:var(--a)">${p.recortes||0}</td>
+      <td style="font-weight:600;color:var(--dark)">${p.recortesTot||0}</td>
+      <td style="font-weight:700">${Number(p.lbqueso).toLocaleString()}</td>
+      <td>${(()=>{
+        const r=parseFloat(p.rend)||0;
+        const rc=rendColor(p.tipo,r);
+        return `<span style="background:${rc.bg};color:${rc.color};font-weight:700;font-family:'IBM Plex Mono',monospace;font-size:11px;padding:3px 8px;border-radius:4px;">${r.toFixed(3)}</span>`;
+      })()}</td>
+      <td style="font-size:11px">${p.obs||'-'}</td>
+      <td><button class="btn btn-sm btn-del" onclick="delPR(${i})">✕</button></td>
+    </tr>`;
+  }).join('');
+}
+
+// ══════════════════════════════
+// BALANCE POR TANQUE
+// ══════════════════════════════
+function renderInventario(){
+  // ── LECHE ──
+  // Month/year filter for leche
+  var invMes=document.getElementById('inv-mes')?document.getElementById('inv-mes').value:'';
+  var invAno=document.getElementById('inv-ano')?document.getElementById('inv-ano').value:'';
+  var TKfilt=TK.filter(function(t){
+    var f=t.fecha_recibido||t.fecha_llegada||'';
+    if(invMes&&f.substring(5,7)!==invMes) return false;
+    if(invAno&&f.substring(0,4)!==invAno) return false;
+    return true;
+  });
+  var activeTK=TKfilt.filter(function(t){return !t.cerrado;});
+  var totalGalDisp=activeTK.reduce(function(s,t){
+    var usado=PR.filter(function(p){return p.lt===t.lt;}).reduce(function(ss,p){return ss+p.gusados;},0);
+    return s+Math.max(0,(t.galones||0)-usado);
+  },0);
+
+  var lecheCards=document.getElementById('inv-leche-cards');
+  if(lecheCards) lecheCards.innerHTML=
+    '<div class="met" style="border-left:3px solid var(--g)"><div class="met-l">Tanques activos</div><div class="met-v" style="font-size:20px;color:var(--g)">'+activeTK.length+'</div><div class="met-s">tanques</div></div>'+
+    '<div class="met" style="border-left:3px solid var(--g)"><div class="met-l">Galones disponibles</div><div class="met-v" style="font-size:20px;color:var(--g)">'+Number(totalGalDisp).toLocaleString()+'</div><div class="met-s">galones</div></div>'+
+    '<div class="met"><div class="met-l">Tanques cerrados</div><div class="met-v" style="font-size:20px">'+TKfilt.filter(function(t){return t.cerrado;}).length+'</div><div class="met-s">cerrados</div></div>';
+
+  var tbLeche=document.getElementById('inv-tb-leche');
+  if(tbLeche) tbLeche.innerHTML=TK.length?TK.map(function(t){
+    var usado=PR.filter(function(p){return p.lt===t.lt;}).reduce(function(s,p){return s+p.gusados;},0);
+    var disp=Math.max(0,(t.galones||0)-usado);
+    var cerrado=t.cerrado||false;
+    var estado=cerrado?'<span class="badge" style="background:var(--g1);color:var(--g)">✓ Cerrado</span>':'<span class="badge bg">Activo</span>';
+    var dispColor=cerrado?'color:var(--muted)':disp<500?'color:var(--a);font-weight:700':'color:var(--g);font-weight:700';
+    return'<tr>'+
+      '<td><span class="badge bg">'+t.lt+'</span></td>'+
+      '<td>'+fmtD(t.fecha_recibido)+'</td>'+
+      '<td>'+Number(t.galones||0).toLocaleString()+'</td>'+
+      '<td>'+Number(usado).toLocaleString()+'</td>'+
+      '<td style="'+dispColor+'">'+Number(disp).toLocaleString()+'</td>'+
+      '<td>'+estado+'</td>'+
+    '</tr>';
+  }).join(''):'<tr class="empty"><td colspan="6">Sin tanques registrados</td></tr>';
+
+  // ── CUAJADA ──
+  var totalCjDisp=CJ.reduce(function(s,c){return s+getStockCuajadaLote(c);},0);
+  var totalCjRec=CJ.reduce(function(s,c){return s+c.lb;},0);
+  var totalCjUsado=totalCjRec-totalCjDisp;
+
+  var cuajCards=document.getElementById('inv-cuajada-cards');
+  if(cuajCards) cuajCards.innerHTML=
+    '<div class="met" style="border-left:3px solid var(--a)"><div class="met-l">Lotes activos</div><div class="met-v" style="font-size:20px;color:var(--a)">'+CJ.filter(function(c){return getStockCuajadaLote(c)>0;}).length+'</div><div class="met-s">con stock</div></div>'+
+    '<div class="met" style="border-left:3px solid var(--a)"><div class="met-l">Lb disponibles</div><div class="met-v" style="font-size:20px;color:var(--a)">'+Number(totalCjDisp).toLocaleString()+'</div><div class="met-s">libras</div></div>'+
+    '<div class="met"><div class="met-l">Lb usadas</div><div class="met-v" style="font-size:20px">'+Number(totalCjUsado).toLocaleString()+'</div><div class="met-s">libras</div></div>';
+
+  // Cuajada filters
+  var cjSearch=(document.getElementById('cj-search')?document.getElementById('cj-search').value:'').toLowerCase();
+  var cjProv=document.getElementById('cj-filter-prov')?document.getElementById('cj-filter-prov').value:'';
+  var cjEst=document.getElementById('cj-filter-est')?document.getElementById('cj-filter-est').value:'';
+  var CJfilt=CJ.filter(function(c){
+    if(cjProv&&c.prov!==cjProv) return false;
+    var disp=getStockCuajadaLote(c);
+    if(cjEst==='activo'&&disp<=0) return false;
+    if(cjEst==='agotado'&&disp>0) return false;
+    if(cjSearch&&c.lote.toLowerCase().indexOf(cjSearch)<0) return false;
+    return true;
+  });
+  var tbCuaj=document.getElementById('inv-tb-cuajada');
+  if(tbCuaj) tbCuaj.innerHTML=CJfilt.length?CJfilt.map(function(c){
+    var usado=getUsadoCuajada(c);
+    var disp=Math.max(0,c.lb-usado);
+    var estado=disp<=0?'<span class="badge" style="background:var(--dark1);color:var(--dark)">Agotado</span>':'<span class="badge ba">Con stock</span>';
+    var dispColor=disp<=0?'color:var(--dark)':disp<c.lb*0.2?'color:var(--a);font-weight:700':'color:var(--g);font-weight:700';
+    return'<tr>'+
+      '<td><span class="badge ba">'+c.lote+'</span></td>'+
+      '<td><span class="badge bb">'+c.prov+'</span></td>'+
+      '<td>'+Number(c.lb).toLocaleString()+' lb</td>'+
+      '<td>'+Number(usado).toFixed(1)+' lb</td>'+
+      '<td style="'+dispColor+'">'+Number(disp).toFixed(1)+' lb</td>'+
+      '<td>'+estado+'</td>'+
+    '</tr>';
+  }).join(''):'<tr class="empty"><td colspan="6">Sin cuajada registrada</td></tr>';
+
+  // ── CREMA ──
+  var totalCrDisp=CR.reduce(function(s,c){return s+getStockCremaLote(c.lote);},0);
+  var totalCrRec=CR.reduce(function(s,c){return s+c.lb;},0);
+
+  var cremaCards=document.getElementById('inv-crema-cards');
+  if(cremaCards) cremaCards.innerHTML=
+    '<div class="met" style="border-left:3px solid var(--b)"><div class="met-l">TOTES activos</div><div class="met-v" style="font-size:20px;color:var(--b)">'+CR.filter(function(c){return getStockCremaLote(c.lote)>0;}).length+'</div><div class="met-s">con stock</div></div>'+
+    '<div class="met" style="border-left:3px solid var(--b)"><div class="met-l">Lb disponibles</div><div class="met-v" style="font-size:20px;color:var(--b)">'+Number(totalCrDisp).toLocaleString()+'</div><div class="met-s">libras</div></div>'+
+    '<div class="met"><div class="met-l">Lb empacadas</div><div class="met-v" style="font-size:20px">'+Number(totalCrRec-totalCrDisp).toLocaleString()+'</div><div class="met-s">libras</div></div>';
+
+  var tbCrema=document.getElementById('inv-tb-crema');
+  if(tbCrema) tbCrema.innerHTML=CR.length?CR.map(function(c){
+    var disp=getStockCremaLote(c.lote);
+    var usado=c.lb-disp;
+    var expVence=c.expira&&new Date(c.expira)<new Date();
+    var estado=expVence?'<span class="badge" style="background:var(--dark1);color:var(--dark)">⚠ Expirado</span>':disp<=0?'<span class="badge" style="background:var(--dark1);color:var(--dark)">Agotado</span>':'<span class="badge bb">Con stock</span>';
+    var dispColor=expVence||disp<=0?'color:var(--dark)':disp<c.lb*0.2?'color:var(--a);font-weight:700':'color:var(--b);font-weight:700';
+    return'<tr>'+
+      '<td><span class="badge bg">'+c.lote+'</span></td>'+
+      '<td>'+fmtD(c.fecha)+'</td>'+
+      '<td style="'+(expVence?'color:var(--dark);font-weight:700':'')+'">'+fmtD(c.expira)+'</td>'+
+      '<td>'+Number(c.lb).toLocaleString()+' lb</td>'+
+      '<td>'+Number(usado).toFixed(1)+' lb</td>'+
+      '<td style="'+dispColor+'">'+Number(disp).toFixed(1)+' lb</td>'+
+      '<td>'+estado+'</td>'+
+    '</tr>';
+  }).join(''):'<tr class="empty"><td colspan="7">Sin crema registrada</td></tr>';
+}
+
+function cerrarTanqueInv(i){
+  var t=TK[i];
+  if(!t) return;
+  var prT=PR.filter(function(p){return p.lt===t.lt;});
+  var usado=prT.reduce(function(s,p){return s+p.gusados;},0);
+  var desperdicio=Math.max(0,(t.galones||0)-usado);
+  var msg='¿Cerrar el tanque '+t.lt+'?\n\nGalones recibidos: '+Number(t.galones).toLocaleString()+'\nGalones usados: '+Number(usado).toLocaleString()+'\nGalones desperdicio: '+desperdicio.toFixed(2)+'\n\nUna vez cerrado ya no aparecerá disponible para producción.';
+  if(!confirm(msg)) return;
+  TK[i].cerrado=true;
+  TK[i].desperdicio=desperdicio;
+  TK[i].fechaCierre=today();
+  save(); renderInventario(); fillLTSelect();
+}
+
+function cerrarTanque(i){
+  const t=TK[i];
+  if(!t) return;
+  const prT=PR.filter(p=>p.lt===t.lt);
+  const usado=prT.reduce((s,p)=>s+p.gusados,0);
+  const desperdicio=Math.max(0,(t.galones||0)-usado);
+  const msg=`¿Cerrar el tanque ${t.lt}?\n\nGalones recibidos: ${Number(t.galones).toLocaleString()}\nGalones usados: ${Number(usado).toLocaleString()}\nGalones desperdicio: ${desperdicio.toFixed(2)}\n\nUna vez cerrado ya no aparecerá disponible para producción.`;
+  if(!confirm(msg)) return;
+  TK[i].cerrado=true;
+  TK[i].desperdicio=desperdicio;
+  TK[i].fechaCierre=today();
+  save();
+  renderBalance();
+  fillLTSelect();
+  renderTanques();
+}
+
+function renderBalance(){
+  const cards=document.getElementById('balance-cards');
+  const tb=document.getElementById('tb-balance');
+  if(!cards||!tb) return;
+  if(!TK.length){
+    cards.innerHTML='';
+    tb.innerHTML='<tr class="empty"><td colspan="9">Sin tanques registrados</td></tr>';
+    return;
+  }
+  // Summary cards - ALL ACTIVE tanks
+  const activeTanks=TK.filter(t=>!t.cerrado);
+  const totalGalRecibidos=activeTanks.reduce((s,t)=>s+(t.galones||0),0);
+  const totalGalUsados=activeTanks.reduce((s,t)=>{
+    return s+PR.filter(p=>p.lt===t.lt).reduce((ss,p)=>ss+p.gusados,0);
+  },0);
+  const totalGalDisp=Math.max(0,totalGalRecibidos-totalGalUsados);
+  const pctActivos=totalGalRecibidos>0?(totalGalUsados/totalGalRecibidos*100).toFixed(1):0;
+
+  cards.innerHTML=`
+    <div style="margin-bottom:10px;font-size:12px;font-weight:600;color:var(--muted)">
+      Tanques activos: <span style="color:var(--g);font-weight:700">${activeTanks.length}</span>
+      ${activeTanks.map(t=>`<span class="badge bg" style="margin-left:4px">${t.lt}</span>`).join('')}
+    </div>
+    <div class="balance-grid">
+      <div class="bal-item bal-recv"><div class="bal-val">${Number(totalGalRecibidos).toLocaleString()}</div><div class="bal-lab">Total gal. recibidos (activos)</div></div>
+      <div class="bal-item bal-used"><div class="bal-val">${Number(totalGalUsados).toLocaleString()}</div><div class="bal-lab">Total gal. usados en producción</div></div>
+      <div class="bal-item bal-lost"><div class="bal-val" style="color:var(--g);font-size:26px">${Number(totalGalDisp).toLocaleString()}</div><div class="bal-lab">⭐ Galones disponibles</div></div>
+      <div class="bal-item bal-pct"><div class="bal-val">${pctActivos}%</div><div class="bal-lab">Aprovechamiento general</div></div>
+    </div>`;
+
+  // Full table
+  // Apply month/year filter
+  const balMes=document.getElementById('bal-mes')?document.getElementById('bal-mes').value:'';
+  const balAno=document.getElementById('bal-ano')?document.getElementById('bal-ano').value:'';
+  const TKfilt=TK.filter(t=>{
+    const f=t.fecha_recibido||t.fecha_llegada||'';
+    if(balMes&&!f.startsWith((balAno||'')+'-'+balMes)&&!(balAno===''&&f.substring(5,7)===balMes)) return false;
+    if(balAno&&!f.startsWith(balAno)) return false;
+    return true;
+  });
+  const countEl=document.getElementById('bal-count');
+  if(countEl) countEl.textContent=TKfilt.length+' tanque(s)';
+  if(!TKfilt.length){
+    tb.innerHTML='<tr class="empty"><td colspan="11">Sin tanques para el período seleccionado</td></tr>';
+    return;
+  }
+  tb.innerHTML=TKfilt.map((t,i)=>{
+    const i_real=TK.indexOf(t);
+    const prT=PR.filter(p=>p.lt===t.lt);
+    const usado=prT.reduce((s,p)=>s+p.gusados,0);
+    const desperdicio=t.cerrado&&t.desperdicio!=null?t.desperdicio:Math.max(0,(t.galones||0)-usado);
+    const pctT=t.galones>0?(usado/t.galones*100).toFixed(1)+'%':'—';
+    const lotes=prT.map(p=>`<span class="badge bb">${p.lote}</span>`).join(' ')||'<span style="color:var(--muted)">Sin batches</span>';
+    const lbTotal=prT.reduce((s,p)=>s+p.lbqueso,0);
+    const despColor=desperdicio>100?'color:var(--dark);font-weight:600':desperdicio>0?'color:var(--a)':'color:var(--muted)';
+    const estadoBadge=t.cerrado
+      ?'<span class="badge" style="background:var(--g1);color:var(--g)">✓ Cerrado</span>'
+      :'<span class="badge" style="background:var(--b1);color:var(--b)">Activo</span>';
+    const closeBtn=t.cerrado
+      ?''
+      :`<button class="btn btn-sm" style="border-color:var(--a);color:var(--a);font-size:11px" onclick="cerrarTanque(${i_real})">Cerrar tanque</button>`;
+    return`<tr>
+      <td><span class="badge bg">${t.lt}</span></td>
+      <td style="font-family:'IBM Plex Mono',monospace;font-size:10px">${t.ticket||'-'}</td>
+      <td>${fmtD(t.fecha_recibido)}</td>
+      <td style="font-weight:600;color:var(--g)">${Number(t.galones).toLocaleString()}</td>
+      <td style="font-weight:600;color:var(--b)">${Number(usado).toLocaleString()}</td>
+      <td style="${despColor}">${Number(desperdicio).toLocaleString('es',{minimumFractionDigits:2,maximumFractionDigits:2})}</td>
+      <td style="font-weight:600">${pctT}</td>
+      <td>${lotes}</td>
+      <td style="font-weight:600">${Number(lbTotal).toLocaleString()}</td>
+      <td>${estadoBadge}</td>
+      <td>${closeBtn}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ══════════════════════════════
+// CUAJADA
+// ══════════════════════════════
+function addCuajada(){
+  setDef('c-fecha');
+  const lote=document.getElementById('c-lote').value.trim();
+  const fecha=document.getElementById('c-fecha').value;
+  const prov=document.getElementById('c-prov').value;
+  const pack=document.getElementById('c-pack').value;
+  const lb=document.getElementById('c-lb').value;
+
+  // Required fields validation
+  const missing=[];
+  if(!lote) missing.push('Lote / PO');
+  if(!fecha) missing.push('Fecha recibido');
+  if(!prov) missing.push('Proveedor');
+  if(!pack) missing.push('Fecha de empaque del proveedor');
+  if(!lb) missing.push('Libras totales recibidas');
+  if(missing.length){alert('Campos obligatorios faltantes:\n• '+missing.join('\n• '));return;}
+
+  // Duplicate check: same lote + same prov = duplicate
+  if(CJ.find(c=>c.lote===lote&&c.prov===prov)){
+    alert('⚠️ Ya existe un lote '+lote+' del proveedor '+prov+'.\nEl mismo lote puede existir si es de un proveedor diferente.');
+    return;
+  }
+
+  const lbpp=prov==='Losurdo'?20:22.5;
+  CJ.push({lote,fecha,
+    prov,pack,
+    lb:+lb,lbpp,pcs:Math.floor(+lb/lbpp),
+    obs:document.getElementById('c-obs').value});
+  save(); renderCuajada(); fillCuajadaChecks(); renderMano();
+  ['c-lote','c-lb','c-pcs','c-lbpp','c-obs'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('c-fecha').value='';
+  document.getElementById('c-pack').value='';
+  document.getElementById('c-pcs-hint').textContent='(auto)';
+  document.getElementById('c-lbpp-hint').textContent='';
+}
+function delCJ(i){CJ.splice(i,1);save();renderCuajada();fillCuajadaChecks();renderMano();}
+function renderCuajada(){
+  const tb=document.getElementById('tb-cuajada');
+  if(!CJ.length){tb.innerHTML='<tr class="empty"><td colspan="9">Sin cuajadas registradas</td></tr>';return;}
+  tb.innerHTML=CJ.map((c,i)=>{
+    return`<tr>
+      <td><span class="badge ba">${c.lote}</span></td>
+      <td>${fmtD(c.fecha)}</td>
+      <td><span class="badge bb">${c.prov||'-'}</span></td>
+      <td>${fmtD(c.pack)}</td>
+      <td style="text-align:center">${c.lbpp||'-'} lb</td>
+      <td style="text-align:center;font-weight:600">${c.pcs||Math.floor((c.lb||0)/(c.lbpp||1))}</td>
+      <td style="font-weight:600;color:var(--g)">${Number(c.lb).toLocaleString()} lb</td>
+      <td style="font-size:11px">${c.obs||'-'}</td>
+      <td><button class="btn btn-sm btn-del" onclick="delCJ(${i})">✕</button></td>
+    </tr>`;
+  }).join('');
+}
+function calcPiezasCuajada(){
+  const prov=document.getElementById('c-prov').value;
+  const lb=+document.getElementById('c-lb').value||0;
+  const lbpp=prov==='Losurdo'?20:22.5;
+  document.getElementById('c-lbpp').value=lbpp+' lb por pieza';
+  document.getElementById('c-lbpp-hint').textContent='('+prov+': '+lbpp+' lb)';
+  document.getElementById('c-pcs-hint').textContent='';
+  if(lb>0){
+    const piezas=Math.floor(lb/lbpp);
+    const resto=(lb%lbpp).toFixed(1);
+    document.getElementById('c-pcs').value=piezas;
+    document.getElementById('c-pcs-hint').textContent=piezas+' pzas'+(+resto>0?' + '+resto+' lb restantes':'');
+  } else {
+    document.getElementById('c-pcs').value='';
+  }
+}
+
+function getStockLote(lote){
+  const cj=CJ.find(c=>c.lote===lote);
+  if(!cj) return 0;
+  const usado=QM.reduce((s,q)=>{
+    const e=q.cuajadas.find(x=>x.lote===lote);
+    return s+(e?e.lb_usadas||0:0);
+  },0);
+  return Math.max(0, cj.lb - usado);
+}
+
+function fillCuajadaChecks(){
+  const div=document.getElementById('cj-checks');
+  if(!CJ.length){
+    div.innerHTML='<div style="padding:16px;text-align:center;font-size:12px;color:var(--muted)">Registre cuajadas primero en la pestaña Cuajada</div>';
+    return;
+  }
+  // Group by proveedor, show each lote as a row
+  const provColors={Losurdo:{bg:'#f0fff4',badge:'bg',color:'var(--g)',border:'var(--g2)'},Providence:{bg:'#eff6ff',badge:'bb',color:'var(--b)',border:'var(--b2)'}};
+  let html='';
+  let lastProv='';
+  CJ.forEach((c,i)=>{
+    const stock=getStockLote(c.lote);
+    const stockColor=stock<=0?'color:var(--dark);font-weight:700':stock<c.lb*0.2?'color:var(--a);font-weight:600':'color:var(--g);font-weight:600';
+    const pc=provColors[c.prov]||provColors['Losurdo'];
+    const isNewProv=c.prov!==lastProv;
+    if(isNewProv) lastProv=c.prov;
+    html+=`<div style="display:grid;grid-template-columns:120px 1fr 90px 90px 110px 110px;gap:0;align-items:center;padding:9px 14px;background:${i%2===0?'#fff':pc.bg};border-top:${isNewProv&&i>0?'2px solid var(--border)':'1px solid #f0f0f0'}">
+      <div>${isNewProv?`<span class="badge ${pc.badge}">${c.prov}</span>`:''}</div>
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <div style="display:flex;align-items:center;gap:6px">
+          <span style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:12px">${c.lote}</span>
+          <span style="font-size:10px;color:var(--muted)">Empaque: ${fmtD(c.pack)}</span>
+        </div>
+        <div style="font-size:10px;color:var(--muted)">Recibido: ${Number(c.lb).toLocaleString()} lb · ${c.lbpp} lb/pza</div>
+      </div>
+      <div style="text-align:center;font-family:'IBM Plex Mono',monospace;font-size:13px;${stockColor}">${stock.toFixed(1)}</div>
+      <div style="text-align:center;font-size:11px;color:var(--muted)">${c.lbpp} lb</div>
+      <div style="text-align:center;padding:0 8px">
+        <input type="number" id="lb-use-${c.lote}" min="0" max="${stock}" step="0.1"
+          style="width:88px;text-align:center;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:13px;border-color:${pc.border};${stock<=0?'opacity:0.4':''}"
+          ${stock<=0?'disabled':''}
+          oninput="updateTotalCuajada()">
+      </div>
+      <div style="text-align:center;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600" id="rest-${c.lote}">
+        <span style="${stockColor}">${stock.toFixed(1)} lb</span>
+      </div>
+    </div>`;
+  });
+  div.innerHTML=html;
+  updateTotalCuajada();
+}
+
+function updateTotalCuajada(){
+  let totalLos=0, totalPrv=0;
+  CJ.forEach(c=>{
+    const inp=document.getElementById('lb-use-'+c.lote);
+    const restEl=document.getElementById('rest-'+c.lote);
+    if(!inp) return;
+    const used=+inp.value||0;
+    const stock=getStockLote(c.lote);
+    const rest=stock-used;
+    if(restEl){
+      const color=rest<0?'color:var(--dark)':rest<stock*0.2?'color:var(--a)':'color:var(--g)';
+      restEl.innerHTML=`<span style="${color};font-weight:600">${rest.toFixed(1)} lb</span>`;
+      inp.style.borderColor=rest<0?'#fca5a5':c.prov==='Providence'?'var(--b2)':'var(--g2)';
+    }
+    if(c.prov==='Losurdo') totalLos+=used;
+    else totalPrv+=used;
+  });
+  const total=totalLos+totalPrv;
+  const elLos=document.getElementById('total-lb-losurdo');
+  const elPrv=document.getElementById('total-lb-prov');
+  const elTot=document.getElementById('total-lb-cuajada');
+  if(elLos) elLos.textContent=totalLos.toFixed(1);
+  if(elPrv) elPrv.textContent=totalPrv.toFixed(1);
+  if(elTot) elTot.textContent=total.toFixed(1)+' lb';
+  calcRendMano();
+}
+
+function calcRendMano(){
+  const totalCuaj=+document.getElementById('total-lb-cuajada')?.textContent?.replace(' lb','')||0;
+  const lbProd=+document.getElementById('m-lb')?.value||0;
+  const rendEl=document.getElementById('m-rend');
+  if(rendEl&&totalCuaj>0&&lbProd>0) rendEl.value=(lbProd/totalCuaj*100).toFixed(1)+'%';
+  else if(rendEl) rendEl.value='';
+}
+
+// ══════════════════════════════
+// QUESO DE MANO
+// ══════════════════════════════
+function addMano(){
+  setDef('m-fecha');
+  const lote=document.getElementById('m-lote').value.trim();
+  const julian=document.getElementById('m-julian').value;
+  const batch=document.getElementById('m-batch').value;
+  const fecha=document.getElementById('m-fecha').value;
+  const lb=n(document.getElementById('m-lb').value);
+
+  const oper2=document.getElementById('m-oper').value;
+  const missing2=[];
+  if(!julian) missing2.push('Día juliano');
+  if(!batch) missing2.push('Batch (A/B/C/D)');
+  if(!lote) missing2.push('Lote/Batch');
+  if(!fecha) missing2.push('Fecha');
+  if(!oper2) missing2.push('Operador');
+  if(missing2.length){alert('Campos obligatorios:\n• '+missing2.join('\n• '));return;}
+  // Check cuajada used
+
+
+  // Collect per-lote usage
+  const cuajadas=[];
+  let totalLos=0, totalPrv=0;
+  for(const c of CJ){
+    const inp=document.getElementById('lb-use-'+c.lote);
+    if(!inp||!+inp.value) continue;
+    const used=+inp.value;
+    const stock=getStockLote(c.lote);
+    if(used>stock+0.01){alert(`⚠️ Las libras de lote ${c.lote} (${c.prov}) superan el stock disponible (${stock.toFixed(1)} lb).`);return;}
+    cuajadas.push({lote:c.lote,prov:c.prov,lb_usadas:used,lbpp:c.lbpp});
+    if(c.prov==='Losurdo') totalLos+=used;
+    else totalPrv+=used;
+  }
+
+  if(!cuajadas.length){alert('Ingresa libras a usar en al menos un lote de cuajada');return;}
+
+  const totalCuaj=totalLos+totalPrv;
+  const rend=totalCuaj>0&&lb>0?(lb/totalCuaj*100).toFixed(1)+'%':'-';
+
+  QM.push({lote,fecha,batch:document.getElementById('m-batch').value,
+    cuajadas,totalCuaj,lbLos:totalLos,lbPrv:totalPrv,lb,
+    pcs:+document.getElementById('m-pcs').value||0,
+    rend,oper:document.getElementById('m-oper').value,obs:document.getElementById('m-obs').value});
+
+  save(); renderMano(); fillCuajadaChecks(); fillLoteMPSelect();
+
+  ['m-lote','m-batch','m-pcs','m-lb','m-rend','m-oper','m-obs'].forEach(id=>{
+    const e=document.getElementById(id);if(e)e.value='';
+  });
+  document.getElementById('m-fecha').value='';
+  const totEl=document.getElementById('total-lb-cuajada');if(totEl)totEl.textContent='0 lb';
+  const losEl=document.getElementById('total-lb-losurdo');if(losEl)losEl.textContent='0';
+  const prvEl=document.getElementById('total-lb-prov');if(prvEl)prvEl.textContent='0';
+}
+// end old limpiarMano
+function delQM(i){QM.splice(i,1);save();renderMano();fillCuajadaChecks();renderCuajada();}
+// MP = Mano Produccion (daily production records)
+if(typeof MP==='undefined') var MP=[];
+
+function addManoProduccion(){
+  var lote=document.getElementById('mp-lote-sel').value;
+  var lb=+document.getElementById('mp-lb').value||0;
+  var missing=[];
+  if(!lote) missing.push('Lote del día');
+  if(!lb) missing.push('Libras producidas');
+  if(missing.length){alert('Campos obligatorios:\n• '+missing.join('\n• '));return;}
+  // Get fecha and oper from batches
+  var batches=QM.filter(function(q){return q.lote&&q.lote.replace(/[A-Da-d]\//, '/')===lote;});
+  var fecha=batches.length?batches[0].fecha:'';
+  var oper=batches.length?batches[0].oper:'';
+  var totalCuaj=batches.reduce(function(s,q){return s+(q.totalCuaj||0);},0);
+  var rend=document.getElementById('mp-rend').value;
+  MP.push({lote:lote,fecha:fecha,lb:lb,rend:rend,oper:oper,totalCuaj:totalCuaj,obs:document.getElementById('mp-obs').value});
+  save(); renderManoProduccion(); fillLoteMPSelect();
+  ['mp-lb','mp-rend','mp-obs','mp-cuaj-total'].forEach(function(id){var e=document.getElementById(id);if(e)e.value='';});
+  document.getElementById('mp-lote-sel').value='';
+}
+
+function delMP(i){if(confirm('¿Eliminar?')){MP.splice(i,1);save();renderManoProduccion();}}
+
+function renderManoProduccion(){
+  var tb=document.getElementById('tb-manoprod');
+  if(!tb) return;
+  if(!MP.length){tb.innerHTML='<tr class="empty"><td colspan="7">Sin producción registrada</td></tr>';return;}
+  tb.innerHTML=MP.map(function(m,i){
+    return'<tr>'+
+      '<td><span class="badge br">'+m.lote+'</span></td>'+
+      '<td>'+fmtD(m.fecha)+'</td>'+
+      '<td style="font-weight:700;color:var(--g)">'+Number(m.lb).toLocaleString()+' lb</td>'+
+      '<td style="font-family:monospace">'+(m.rend||'-')+'</td>'+
+      '<td>'+(m.oper||'-')+'</td>'+
+      '<td style="font-size:11px">'+(m.obs||'-')+'</td>'+
+      '<td><button class="btn btn-sm btn-del" onclick="delMP('+i+')">✕</button></td>'+
+    '</tr>';
+  }).join('');
+}
+
+function renderMano(){
+  const tb=document.getElementById('tb-mano');
+  if(!QM.length){tb.innerHTML='<tr class="empty"><td colspan="12">Sin producción registrada</td></tr>';return;}
+  tb.innerHTML=QM.map((q,i)=>{
+    const losurdo=q.lbLos||q.cuajadas.filter(c=>c.prov==='Losurdo').reduce((s,c)=>s+c.lb_usadas,0);
+    const providence=q.lbPrv||q.cuajadas.filter(c=>c.prov==='Providence').reduce((s,c)=>s+c.lb_usadas,0);
+    const detLos=q.cuajadas.filter(c=>c.prov==='Losurdo').map(c=>`<div style="font-size:10px;font-family:'IBM Plex Mono',monospace"><span class="badge ba" style="font-size:9px">${c.lote}</span> ${c.lb_usadas} lb</div>`).join('');
+    const detPrv=q.cuajadas.filter(c=>c.prov==='Providence').map(c=>`<div style="font-size:10px;font-family:'IBM Plex Mono',monospace"><span class="badge ba" style="font-size:9px">${c.lote}</span> ${c.lb_usadas} lb</div>`).join('');
+    return`<tr>
+      <td><span class="badge br">${q.lote}</span></td>
+      <td>${fmtD(q.fecha)}</td>
+      <td style="color:var(--g)">${losurdo>0?`<div style="font-weight:700;font-family:'IBM Plex Mono',monospace">${losurdo.toFixed(1)} lb</div>${detLos}`:'—'}</td>
+      <td style="color:var(--b)">${providence>0?`<div style="font-weight:700;font-family:'IBM Plex Mono',monospace">${providence.toFixed(1)} lb</div>${detPrv}`:'—'}</td>
+      <td style="font-weight:700;font-family:'IBM Plex Mono',monospace;color:var(--a)">${(q.totalCuaj||0).toFixed(1)} lb</td>
+      <td>${q.oper||'-'}</td>
+      <td style="font-size:11px">${q.obs||'-'}</td>
+      <td><button class="btn btn-sm btn-del" onclick="delQM(${i})">✕</button></td>
+    </tr>`;
+  }).join('');
+}
+
+// ══════════════════════════════
+// RESUMEN
+// ══════════════════════════════
+function generarReporte(){
+  const desde=document.getElementById('rep-desde').value;
+  const hasta=document.getElementById('rep-hasta').value;
+  const tipo=document.getElementById('rep-tipo').value;
+  if(!desde||!hasta) return;
+  if(desde>hasta){alert('La fecha desde debe ser menor o igual a la fecha hasta');return;}
+
+  if(tipo==='leche') generarReporteLeche(desde,hasta);
+  else generarReporteCuajada(desde,hasta);
+}
+
+function generarReporteLeche(desde,hasta){
+  const tanquesFiltrados=TK.filter(t=>(t.fecha_recibido||t.fecha_llegada||'')>=desde&&(t.fecha_recibido||t.fecha_llegada||'')<=hasta);
+  if(!tanquesFiltrados.length){
+    document.getElementById('rep-resultado').style.display='none';
+    document.getElementById('rep-empty').textContent=`Sin tanques de leche recibidos entre ${fmtD(desde)} y ${fmtD(hasta)}`;
+    document.getElementById('rep-empty').style.display='block'; return;
+  }
+  document.getElementById('rep-thead').innerHTML=`<tr><th>Lote (LT#)</th><th>Fecha recibo</th><th>Lb leche</th><th>Galones</th><th>Batches</th><th>Llanero (lb)</th><th>Freir (lb)</th><th>Total queso (lb)</th><th>Gal usados</th><th>Gal desperdicio</th><th>Aprovechamiento</th></tr>`;
+
+  let totLb=0,totGal=0,totGalU=0,totLlan=0,totFreir=0,totQ=0,totB=0;
+  const rows=tanquesFiltrados.map(t=>{
+    const prT=PR.filter(p=>p.lt===t.lt);
+    const galU=prT.reduce((s,p)=>s+p.gusados,0);
+    const llan=prT.filter(p=>p.tipo==='Llanero').reduce((s,p)=>s+(+p.lbqueso||0),0);
+    const freir=prT.filter(p=>p.tipo==='Freir').reduce((s,p)=>s+(+p.lbqueso||0),0);
+    const tq=llan+freir;
+    const desp=Math.max(0,(t.galones||0)-galU);
+    const aprv=t.galones>0?(galU/t.galones*100).toFixed(1)+'%':'—';
+    totLb+=(+t.precibido||0);totGal+=(+t.galones||0);totGalU+=galU;totLlan+=llan;totFreir+=freir;totQ+=tq;totB+=prT.length;
+    return{lote:t.lt,fecha:fmtD(t.fecha_recibido||t.fecha_llegada),lb:(+t.precibido||0).toLocaleString(),gal:(+t.galones||0).toFixed(1),batches:prT.length,llan:llan.toFixed(1),freir:freir.toFixed(1),tq:tq.toFixed(1),galU:galU.toFixed(1),desp:desp.toFixed(1),aprv,despNum:desp};
+  });
+
+  const aprv=totGal>0?(totGalU/totGal*100).toFixed(1)+'%':'—';
+  const rend=totGalU>0?(totQ/totGalU).toFixed(3):0;
+  document.getElementById('rep-metrics').innerHTML=`
+    <div class="met"><div class="met-l">Lb leche recibida</div><div class="met-v" style="font-size:20px">${totLb.toLocaleString()}</div><div class="met-s">${tanquesFiltrados.length} tanque(s)</div></div>
+    <div class="met"><div class="met-l">Total queso producido</div><div class="met-v" style="font-size:20px">${totQ.toFixed(1)}</div><div class="met-s">${totB} batch(es) · ${rend} lb/gal</div></div>
+    <div class="met"><div class="met-l">Llanero / Freir</div><div class="met-v" style="font-size:20px">${totLlan.toFixed(0)} / ${totFreir.toFixed(0)}</div><div class="met-s">libras por tipo</div></div>
+    <div class="met"><div class="met-l">Aprovechamiento</div><div class="met-v" style="font-size:20px">${aprv}</div><div class="met-s">galones usados vs recibidos</div></div>`;
+
+  document.getElementById('rep-tbody').innerHTML=rows.map(r=>{
+    const dc=r.despNum>100?'color:var(--dark);font-weight:600':r.despNum>50?'color:var(--a)':'color:var(--muted)';
+    return`<tr><td><span class="badge bg">${r.lote}</span></td><td>${r.fecha}</td><td style="font-weight:600">${r.lb}</td><td>${r.gal}</td><td style="text-align:center">${r.batches}</td><td style="color:var(--g);font-weight:600">${r.llan}</td><td style="color:var(--a);font-weight:600">${r.freir}</td><td style="font-weight:700">${r.tq}</td><td>${r.galU}</td><td style="${dc}">${r.desp}</td><td style="font-weight:600">${r.aprv}</td></tr>`;
+  }).join('');
+
+  const despT=Math.max(0,totGal-totGalU);
+  document.getElementById('rep-tfoot').innerHTML=`<tr style="background:var(--g1);font-weight:700"><td colspan="2" style="padding:8px 9px;color:var(--g)">TOTALES</td><td style="padding:8px 9px">${totLb.toLocaleString()}</td><td style="padding:8px 9px">${totGal.toFixed(1)}</td><td style="padding:8px 9px;text-align:center">${totB}</td><td style="padding:8px 9px;color:var(--g)">${totLlan.toFixed(1)}</td><td style="padding:8px 9px;color:var(--a)">${totFreir.toFixed(1)}</td><td style="padding:8px 9px">${totQ.toFixed(1)}</td><td style="padding:8px 9px">${totGalU.toFixed(1)}</td><td style="padding:8px 9px;color:var(--dark)">${despT.toFixed(1)}</td><td style="padding:8px 9px">${aprv}</td></tr>`;
+
+  document.getElementById('rep-empty').style.display='none';
+  document.getElementById('rep-resultado').style.display='block';
+  window._repRows=rows;window._repDesde=desde;window._repHasta=hasta;window._repTipo='leche';
+  window._repTotales={totLb,totGal,totGalU,totLlan,totFreir,totQ,totB,aprv,despT};
+}
+
+function generarReporteCuajada(desde,hasta){
+  // Filter QM batches in date range
+  const qmFiltrados=QM.filter(q=>q.fecha>=desde&&q.fecha<=hasta);
+  if(!qmFiltrados.length){
+    document.getElementById('rep-resultado').style.display='none';
+    document.getElementById('rep-empty').textContent=`Sin producción de queso de mano entre ${fmtD(desde)} y ${fmtD(hasta)}`;
+    document.getElementById('rep-empty').style.display='block'; return;
+  }
+  document.getElementById('rep-thead').innerHTML=`<tr><th>Lote prod.</th><th>Fecha</th><th>Batch</th><th>Losurdo (lb)</th><th>Providence (lb)</th><th>Total cuajada (lb)</th><th>Lb queso mano</th><th>Piezas</th><th>Rendimiento (Gal/Lb)</th></tr>`;
+
+  let totLos=0,totPrv=0,totCuaj=0,totQM=0,totPcs=0;
+  const rows=qmFiltrados.map(q=>{
+    const los=q.lbLos||q.cuajadas.filter(c=>c.prov==='Losurdo').reduce((s,c)=>s+c.lb_usadas,0);
+    const prv=q.lbPrv||q.cuajadas.filter(c=>c.prov==='Providence').reduce((s,c)=>s+c.lb_usadas,0);
+    totLos+=los;totPrv+=prv;totCuaj+=(q.totalCuaj||0);totQM+=(q.lb||0);totPcs+=(q.pcs||0);
+    return{lote:q.lote,fecha:fmtD(q.fecha),batch:q.batch||'-',los:los.toFixed(1),prv:prv.toFixed(1),cuaj:(q.totalCuaj||0).toFixed(1),lb:(q.lb||0),pcs:(q.pcs||0),rend:q.rend||'-'};
+  });
+
+  const rendProm=totCuaj>0?(totQM/totCuaj*100).toFixed(1)+'%':'—';
+  document.getElementById('rep-metrics').innerHTML=`
+    <div class="met"><div class="met-l">Total cuajada usada</div><div class="met-v" style="font-size:20px">${totCuaj.toFixed(1)}</div><div class="met-s">${qmFiltrados.length} batch(es)</div></div>
+    <div class="met"><div class="met-l">Losurdo / Providence</div><div class="met-v" style="font-size:20px">${totLos.toFixed(0)} / ${totPrv.toFixed(0)}</div><div class="met-s">libras por proveedor</div></div>
+    <div class="met"><div class="met-l">Queso de mano producido</div><div class="met-v" style="font-size:20px">${totQM.toFixed(1)}</div><div class="met-s">${totPcs} piezas</div></div>
+    <div class="met"><div class="met-l">Rendimiento promedio</div><div class="met-v" style="font-size:20px">${rendProm}</div><div class="met-s">lb queso / lb cuajada</div></div>`;
+
+  document.getElementById('rep-tbody').innerHTML=rows.map(r=>`<tr>
+    <td><span class="badge br">${r.lote}</span></td><td>${r.fecha}</td><td>${r.batch}</td>
+    <td style="color:var(--g);font-weight:600">${r.los}</td>
+    <td style="color:var(--b);font-weight:600">${r.prv}</td>
+    <td style="font-weight:700;color:var(--a)">${r.cuaj}</td>
+    <td style="font-weight:700">${r.lb}</td>
+    <td>${r.pcs}</td>
+    <td>${(()=>{const rv=parseFloat(r.rend)||0;if(!rv)return '-';const rc=rv>1.17?'#f87171':rv>=1.14?'#fbbf24':'#4ade80';return`<span style="background:${rc};color:#fff;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:700">${r.rend}</span>`;})()}</td>
+  </tr>`).join('');
+
+  document.getElementById('rep-tfoot').innerHTML=`<tr style="background:var(--a1);font-weight:700"><td colspan="3" style="padding:8px 9px;color:var(--a)">TOTALES</td><td style="padding:8px 9px;color:var(--g)">${totLos.toFixed(1)}</td><td style="padding:8px 9px;color:var(--b)">${totPrv.toFixed(1)}</td><td style="padding:8px 9px">${totCuaj.toFixed(1)}</td><td style="padding:8px 9px">${totQM.toFixed(1)}</td><td style="padding:8px 9px">${totPcs}</td><td style="padding:8px 9px">${rendProm}</td></tr>`;
+
+  document.getElementById('rep-empty').style.display='none';
+  document.getElementById('rep-resultado').style.display='block';
+  window._repRows=rows;window._repDesde=desde;window._repHasta=hasta;window._repTipo='cuajada';
+  window._repTotales={totLos,totPrv,totCuaj,totQM,totPcs,rendProm};
+}
+
+function exportarReporte(){
+  if(!window._repRows||!window._repTipo) return;
+  let h,rows,fn,tot=window._repTotales;
+  if(window._repTipo==='leche'){
+    h=['Lote LT#','Fecha recibo','Lb leche','Galones','Batches','Llanero (lb)','Freir (lb)','Total queso (lb)','Gal usados','Gal desperdicio','Aprovechamiento'];
+    rows=window._repRows.map(r=>[r.lote,r.fecha,r.lb,r.gal,r.batches,r.llan,r.freir,r.tq,r.galU,r.desp,r.aprv]);
+    rows.push(['TOTALES','',tot.totLb,tot.totGal.toFixed(1),tot.totB,tot.totLlan.toFixed(1),tot.totFreir.toFixed(1),tot.totQ.toFixed(1),tot.totGalU.toFixed(1),tot.despT.toFixed(1),tot.aprv]);
+    fn=`reporte_leche_${window._repDesde}_${window._repHasta}.csv`;
+  } else {
+    h=['Lote prod','Fecha','Batch','Losurdo (lb)','Providence (lb)','Total cuajada (lb)','Lb queso','Piezas','Rendimiento'];
+    rows=window._repRows.map(r=>[r.lote,r.fecha,r.batch,r.los,r.prv,r.cuaj,r.lb,r.pcs,r.rend]);
+    rows.push(['TOTALES','','',tot.totLos.toFixed(1),tot.totPrv.toFixed(1),tot.totCuaj.toFixed(1),tot.totQM.toFixed(1),tot.totPcs,tot.rendProm]);
+    fn=`reporte_cuajada_${window._repDesde}_${window._repHasta}.csv`;
+  }
+  const csv=[h,...rows].map(r=>r.map(v=>`"${(v||'').toString().replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(csv);
+  a.download=fn; a.click();
+}
+
+function renderResumen(){
+  // LECHE
+  document.getElementById('m1').textContent=TK.length;
+  document.getElementById('m2').textContent=TK.reduce((s,t)=>s+(+t.precibido),0).toLocaleString();
+  document.getElementById('m3').textContent=PR.length;
+  document.getElementById('m3b').textContent=PR.reduce((s,p)=>s+(+p.lbqueso||0),0).toFixed(1);
+
+  // CUAJADA
+  const totCjRecibida=CJ.reduce((s,c)=>s+c.lb,0);
+  const totCjUsada=QM.reduce((s,q)=>s+(q.totalCuaj||0),0);
+  const stockCj=Math.max(0,totCjRecibida-totCjUsada);
+  document.getElementById('m4a').textContent=CJ.length;
+  document.getElementById('m4b').textContent=stockCj.toFixed(1);
+  document.getElementById('m4').textContent=QM.length;
+  document.getElementById('m4c').textContent=QM.reduce((s,q)=>s+(q.lb||0),0).toFixed(1);
+
+  // CREMA
+  const totalCrRecibida=CR.reduce((s,c)=>s+c.lb,0);
+  const totalCrEmpacada=CE.reduce((s,e)=>s+e.total,0);
+  const totalCrStock=Math.max(0,totalCrRecibida-totalCrEmpacada);
+  document.getElementById('m5a').textContent=CR.length;
+  document.getElementById('m5b').textContent=totalCrRecibida.toLocaleString();
+  document.getElementById('m5').textContent=totalCrStock.toFixed(1);
+  document.getElementById('m6').textContent=totalCrEmpacada.toFixed(1);
+
+  const tl=document.getElementById('tr-leche');
+  tl.innerHTML=TK.length?TK.map(t=>{
+    const bs=PR.filter(p=>p.lt===t.lt);
+    const llanero=bs.filter(b=>b.tipo==='Llanero');
+    const freir=bs.filter(b=>b.tipo==='Freir');
+    return`<div class="ti">
+      <div class="ti-head">
+        <span class="badge bg">${t.lt}</span>
+        <span style="font-size:11px;color:var(--muted)">${fmtD(t.fecha_recibido)} · ${t.recibe||''} · ${Number(t.galones).toLocaleString()} gal · ${Number(t.precibido).toLocaleString()} lb</span>
+      </div>
+      <div class="ti-sub">
+        ${llanero.length?llanero.map(b=>`<span class="badge bg">Llanero</span><span>${b.lote} · ${Number(b.gusados).toLocaleString()} gal · ${Number(b.lbqueso).toLocaleString()} lb</span>`).join('<span style="color:var(--border)">|</span>'):''}
+        ${freir.length?freir.map(b=>`<span class="badge ba">Freir</span><span>${b.lote} · ${Number(b.gusados).toLocaleString()} gal · ${Number(b.lbqueso).toLocaleString()} lb</span>`).join('<span style="color:var(--border)">|</span>'):''}
+        ${!bs.length?'<span>Sin batches asociados</span>':''}
+      </div>
+    </div>`;
+  }).join(''):'<div style="text-align:center;padding:24px;color:var(--muted);font-size:13px">Sin datos</div>';
+
+  const tm=document.getElementById('tr-mano');
+  tm.innerHTML=CJ.length?CJ.map(c=>{
+    const usos=QM.filter(q=>q.cuajadas.some(x=>(typeof x==='object'?x.lote:x)===c.lote));
+    return`<div class="ti">
+      <div class="ti-head">
+        <span class="badge ba">${c.lote}</span>
+        <span class="badge bb">${c.prov||''}</span>
+        <span style="font-size:11px;color:var(--muted)">${fmtD(c.fecha)} · ${Number(c.lb).toLocaleString()} lb</span>
+      </div>
+      <div class="ti-sub">${usos.length?usos.map(u=>{const cInfo=u.cuajadas.find(x=>(typeof x==='object'?x.lote:x)===c.lote);const lbu=cInfo&&typeof cInfo==='object'&&cInfo.lb_usadas?` · ${cInfo.lb_usadas} lb usadas`:'';return`<span class="badge br">${u.lote}</span><span>${fmtD(u.fecha)}${lbu}</span>`;}).join('<span style="color:var(--border)">|</span>'):'<span>Sin producción asociada</span>'}</div>
+    </div>`;
+  }).join(''):'<div style="text-align:center;padding:24px;color:var(--muted);font-size:13px">Sin datos</div>';
+}
+
+// ══════════════════════════════
+// EXPORT CSV
+// ══════════════════════════════
+function exportCSV(tipo){
+  let h,rows,fn;
+  if(tipo==='tanques'){
+    h=['Fuente','Lote LT#','Ticket','F.Llegada','H.Llegada','F.Recibido','H.Recibido','Recibe','Lb Enviadas','Lb Recibidas','Diferencia','Galones','Proveedor','Obs'];
+    rows=TK.map(t=>[t.source,t.lt,t.ticket,t.fecha_llegada,t.hora_llegada,t.fecha_recibido,t.hora_recibido,t.recibe,t.penviado,t.precibido,t.varianza,t.galones,t.prov,t.obs]);
+    fn='tanques.csv';
+  }else if(tipo==='prod'){
+    h=['Lote Prod','Fecha','LT#','Batch','Operador','Gal Disp','Gal Usados','Gal Rest','Tipo','Moldes','Porcionado','Bloques','Bajo Peso','Recortes','Rec.Total','Total Lb','Rendimiento','Obs'];
+    rows=PR.map(p=>[p.lote,p.fecha,p.lt,p.batch,p.oper,p.gdis,p.gusados,p.grestantes,p.tipo,p.moldes||0,p.porcionado||0,p.bloques||0,p.bajopeso||0,p.recortes||0,p.recortesTot||0,p.lbqueso,p.rend,p.obs]);
+    fn='produccion.csv';
+  }else if(tipo==='cuajada'){
+    h=['Lote','Fecha Recibo','Proveedor','Fecha Empaque','Libras','Lb/Pieza','Piezas','Obs'];
+    rows=CJ.map(c=>[c.lote,c.fecha,c.prov,c.pack,c.lb,c.lbpp,c.pcs,c.obs]);
+    fn='cuajada.csv';
+  }else{
+    h=['Lote Prod','Fecha','Batch','Losurdo (lb)','Providence (lb)','Total Cuajada (lb)','Lb Producidas','Piezas','Rendimiento','Operador','Obs'];
+    rows=QM.map(q=>{
+      const los=q.cuajadas.filter(c=>c.prov==='Losurdo').reduce((s,c)=>s+c.lb_usadas,0);
+      const prov=q.cuajadas.filter(c=>c.prov==='Providence').reduce((s,c)=>s+c.lb_usadas,0);
+      return[q.lote,q.fecha,q.batch,los||'',prov||'',q.totalCuaj||'',q.lb,q.pcs,q.rend,q.oper,q.obs];
+    });
+    fn='queso_mano.csv';
+  }
+  if(tipo==='crema'){
+    h=['Lote','Fecha Recibo','Expiración','Lb Recibidas','Obs'];
+    rows=CR.map(c=>[c.lote,c.fecha,c.expira,c.lb,c.obs||'']);
+    fn='crema_totes.csv';
+  } else if(tipo==='empcrema'){
+    h=['Fecha','Lote','Lb Empacadas','Operador','Obs'];
+    rows=CE.map(e=>[e.fecha,e.lote,e.total,e.oper||'',e.obs||'']);
+    fn='crema_empaque.csv';
+  }
+  const csv=[h,...rows].map(r=>r.map(v=>`"${(v||'').toString().replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(csv);a.download=fn;a.click();
+}
+
+// ══════════════════════════════
+// INIT
+// ══════════════════════════════
+load();
+
+// Load example data if empty
+
+
+
+
+
+function parseDate(str){
+  if(!str) return null;
+  const [m,d,y]=str.split('/');
+  return `${y}-${m.padStart(2,'0')}-${d.padStart(2,'0')}`;
+}
+
+function getNum(txt,patterns){
+  for(const p of patterns){
+    const m=txt.match(p);
+    if(m&&m[1]) return +m[1].replace(/,/g,'');
+  }
+  return null;
+}
+
+async function extractPDF(b64){ return await extractFromBase64(b64); }
+
+
+// ══════════════════════════════
+// PDF EXTRACTION (PDF.js)
+// ══════════════════════════════
+function loadPDFJS(){
+  return new Promise(function(resolve, reject){
+    if(window.pdfjsLib){ resolve(); return; }
+    var s=document.createElement('script');
+    s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    s.onload=function(){
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      resolve();
+    };
+    s.onerror=reject;
+    document.head.appendChild(s);
+  });
+}
+
+function pdfParseDate(str){
+  if(!str) return null;
+  var p=str.split('/');
+  if(p.length!==3) return null;
+  return p[2]+'-'+p[0].padStart(2,'0')+'-'+p[1].padStart(2,'0');
+}
+
+function pdfParseTime(str){
+  if(!str) return null;
+  return str.replace(/\s*(EDT|EST|CDT|CST).*/i,'').trim();
+}
+
+async function extractFromBase64(b64){
+  await loadPDFJS();
+
+  var binary=atob(b64);
+  var bytes=new Uint8Array(binary.length);
+  for(var i=0;i<binary.length;i++) bytes[i]=binary.charCodeAt(i);
+
+  var pdf=await window.pdfjsLib.getDocument({data:bytes}).promise;
+  var words=[];
+  for(var p=1;p<=pdf.numPages;p++){
+    var page=await pdf.getPage(p);
+    var tc=await page.getTextContent();
+    tc.items.forEach(function(item){ if(item.str.trim()) words.push(item.str.trim()); });
+  }
+  var txt=words.join(' ');
+  console.log('PDF words:', txt.substring(0,800));
+
+  // Helper: find value after keyword
+  function after(keyword, maxChars){
+    var idx=txt.indexOf(keyword);
+    if(idx<0) return null;
+    return txt.substring(idx+keyword.length, idx+keyword.length+(maxChars||80)).trim();
+  }
+
+  // LT#
+  var lt_numero=null;
+  var ltIdx=txt.indexOf('LT #');
+  if(ltIdx<0) ltIdx=txt.indexOf('LT#');
+  if(ltIdx>=0){
+    var ltAfter=txt.substring(ltIdx+4,ltIdx+20).trim();
+    var ltm=ltAfter.match(/\d{6,}/);
+    if(ltm) lt_numero=ltm[0];
+  }
+
+  // Ticket - 10 digit number
+  var ticket=null;
+  var ticketm=txt.match(/(\d{10})/);
+  if(ticketm) ticket=ticketm[1];
+
+  // All dates MM/DD/YYYY
+  var allDates=[];
+  var dr=/(\d{2}\/\d{2}\/\d{4})/g, dm;
+  while((dm=dr.exec(txt))!==null) allDates.push(dm[1]);
+
+  // All times HH:MM
+  var allTimes=[];
+  var tr=/(\d{1,2}:\d{2})\s*(?:EDT|EST|CDT|CST)/gi, tm2;
+  while((tm2=tr.exec(txt))!==null) allTimes.push(tm2[1]);
+
+  // Arrival = first date/time pair, Accepted = last date/time pair
+  var fecha_llegada=allDates.length>0?pdfParseDate(allDates[0]):null;
+  var hora_llegada=allTimes.length>0?allTimes[0]:null;
+  var fecha_recibido=allDates.length>1?pdfParseDate(allDates[allDates.length-1]):fecha_llegada;
+  var hora_recibido=allTimes.length>1?allTimes[allTimes.length-1]:hora_llegada;
+
+  // Accepted Date specifically
+  var accIdx=txt.indexOf('Accepted');
+  if(accIdx>=0){
+    var accAfter=txt.substring(accIdx,accIdx+100);
+    var accDate=accAfter.match(/(\d{2}\/\d{2}\/\d{4})/);
+    var accTime=accAfter.match(/(\d{1,2}:\d{2})/);
+    if(accDate) fecha_recibido=pdfParseDate(accDate[1]);
+    if(accTime) hora_recibido=accTime[1];
+  }
+
+  // Plant Receiver
+  var recibe=null;
+  var prIdx=txt.indexOf('Plant Receiver');
+  if(prIdx>=0){
+    var prWords=txt.substring(prIdx+14,prIdx+60).trim().split(/\s+/);
+    var nameWords=[];
+    for(var w=0;w<prWords.length;w++){
+      if(/^[A-Z][a-z]+$/.test(prWords[w])||/^[A-Z]+$/.test(prWords[w])) nameWords.push(prWords[w]);
+      else if(nameWords.length>0) break;
+    }
+    if(nameWords.length>0) recibe=nameWords.join(' ');
+  }
+
+  // Manifest Weight
+  var peso_enviado=null;
+  var mwIdx=txt.indexOf('Manifest Weight');
+  if(mwIdx>=0){
+    var mwAfter=txt.substring(mwIdx+15,mwIdx+50);
+    var mwm=mwAfter.match(/(\d{2,3},\d{3})/);
+    if(mwm) peso_enviado=+mwm[1].replace(/,/g,'');
+  }
+
+  // Plant Net Weight
+  var peso_recibido=null;
+  var pnIdx=txt.indexOf('Plant Net Weight');
+  if(pnIdx>=0){
+    var pnAfter=txt.substring(pnIdx+16,pnIdx+50);
+    var pnm=pnAfter.match(/(\d{2,3},\d{3})/);
+    if(pnm) peso_recibido=+pnm[1].replace(/,/g,'');
+  }
+
+  // Weight Variance
+  var varianza=null;
+  var wvIdx=txt.indexOf('Weight Variance');
+  if(wvIdx>=0){
+    var wvAfter=txt.substring(wvIdx+15,wvIdx+50);
+    var wvm=wvAfter.match(/-?\d[\d,]*/);
+    if(wvm) varianza=+wvm[0].replace(/,/g,'');
+  }
+
+  var galones=peso_recibido?+(peso_recibido/8.6).toFixed(2):null;
+
+  console.log('Extracted:', {lt_numero:lt_numero,ticket:ticket,fecha_llegada:fecha_llegada,fecha_recibido:fecha_recibido,recibe:recibe,peso_recibido:peso_recibido});
+
+  return {
+    lt_numero:lt_numero, ticket:ticket,
+    fecha_llegada:fecha_llegada, hora_llegada:hora_llegada,
+    fecha_recibido:fecha_recibido, hora_recibido:hora_recibido,
+    recibe:recibe, proveedor:'Dairy Farmers of America',
+    peso_enviado:peso_enviado, peso_recibido:peso_recibido,
+    varianza:varianza, galones:galones
+  };
+}
+
+async function extractPDF(b64){ return await extractFromBase64(b64); }
+
+// ══════════════════════════════
+// CREMA
+// ══════════════════════════════
+function renderCuajadaBalance(){
+  var search=(document.getElementById('cj-search')?document.getElementById('cj-search').value:'').toLowerCase();
+  var filtProv=document.getElementById('cj-filter-prov')?document.getElementById('cj-filter-prov').value:'';
+  var filtEst=document.getElementById('cj-filter-est')?document.getElementById('cj-filter-est').value:'';
+
+  var rows=CJ.filter(function(c){
+    if(filtProv&&c.prov!==filtProv) return false;
+    var stock=getStockCuajadaLote(c);
+    if(filtEst==='activo'&&stock<=0) return false;
+    if(filtEst==='agotado'&&stock>0) return false;
+    if(search&&c.lote.toLowerCase().indexOf(search)<0&&(c.prov||'').toLowerCase().indexOf(search)<0) return false;
+    return true;
+  });
+
+  // Summary cards
+  var totalRecibido=CJ.reduce(function(s,c){return s+c.lb;},0);
+  var totalUsado=CJ.reduce(function(s,c){return s+getUsadoCuajada(c);},0);
+  var totalStock=Math.max(0,totalRecibido-totalUsado);
+  var cards=document.getElementById('cj-balance-cards');
+  if(cards) cards.innerHTML=
+    '<div class="met"><div class="met-l">Lotes registrados</div><div class="met-v" style="font-size:20px">'+CJ.length+'</div><div class="met-s">total</div></div>'+
+    '<div class="met"><div class="met-l">Total recibido</div><div class="met-v" style="font-size:20px">'+Number(totalRecibido).toLocaleString()+'</div><div class="met-s">libras</div></div>'+
+    '<div class="met"><div class="met-l">Total usado</div><div class="met-v" style="font-size:20px">'+Number(totalUsado).toLocaleString()+'</div><div class="met-s">libras</div></div>'+
+    '<div class="met"><div class="met-l">Stock disponible</div><div class="met-v" style="font-size:20px;color:var(--g)">'+Number(totalStock).toLocaleString()+'</div><div class="met-s">libras</div></div>';
+
+  var tb=document.getElementById('tb-cj-balance');
+  if(!tb) return;
+  if(!rows.length){tb.innerHTML='<tr class="empty"><td colspan="9">Sin resultados</td></tr>';return;}
+
+  tb.innerHTML=rows.map(function(c){
+    var usado=getUsadoCuajada(c);
+    var stock=Math.max(0,c.lb-usado);
+    var pct=c.lb>0?(usado/c.lb*100).toFixed(1)+'%':'—';
+    var stockColor=stock<=0?'color:var(--dark);font-weight:700':stock<c.lb*0.2?'color:var(--a);font-weight:600':'color:var(--g);font-weight:600';
+    var estado=stock<=0?'<span class="badge" style="background:var(--dark1);color:var(--dark)">Agotado</span>':'<span class="badge bg">Con stock</span>';
+    // Detail of usage
+    var usos=QM.filter(function(q){return q.cuajadas.some(function(x){return x.lote===c.lote&&x.prov===c.prov;});});
+    var detalle=usos.length?usos.map(function(u){
+      var cx=u.cuajadas.find(function(x){return x.lote===c.lote&&x.prov===c.prov;});
+      return '<span class="badge br" title="'+fmtD(u.fecha)+'">'+u.lote+': '+(cx?cx.lb_usadas:0)+' lb</span>';
+    }).join(' '):'<span style="color:var(--muted);font-size:11px">Sin uso</span>';
+    return'<tr>'+
+      '<td><span class="badge ba">'+c.lote+'</span></td>'+
+      '<td><span class="badge bb">'+c.prov+'</span></td>'+
+      '<td>'+fmtD(c.fecha)+'</td>'+
+      '<td>'+fmtD(c.pack)+'</td>'+
+      '<td style="font-weight:600">'+Number(c.lb).toLocaleString()+' lb</td>'+
+      '<td><div style="font-weight:600;color:var(--b)">'+Number(usado).toFixed(1)+' lb</div><div style="font-size:10px;margin-top:2px">'+detalle+'</div></td>'+
+      '<td style="'+stockColor+'">'+stock.toFixed(1)+' lb</td>'+
+      '<td>'+pct+'</td>'+
+      '<td>'+estado+'</td>'+
+    '</tr>';
+  }).join('');
+}
+
+function getUsadoCuajada(c){
+  return QM.reduce(function(s,q){
+    var e=q.cuajadas.find(function(x){return x.lote===c.lote&&x.prov===c.prov;});
+    return s+(e?e.lb_usadas||0:0);
+  },0);
+}
+
+function getStockCuajadaLote(c){
+  return Math.max(0,c.lb-getUsadoCuajada(c));
+}
+
+function getStockCremaLote(lote){
+  const c=CR.find(x=>x.lote===lote);
+  if(!c) return 0;
+  const usado=CE.filter(e=>e.lote===lote).reduce((s,e)=>s+e.total,0);
+  return Math.max(0, c.lb - usado);
+}
+
+function calcTotalCrema(){
+  const total=+document.getElementById('ce-total').value||0;
+  const lote=document.getElementById('ce-lote').value;
+  if(lote){
+    const stock=getStockCremaLote(lote);
+    const rest=stock-total;
+    const dispEl=document.getElementById('ce-stock-disp');
+    const restEl=document.getElementById('ce-stock-rest');
+    if(dispEl){dispEl.textContent=stock.toFixed(1)+' lb';dispEl.style.color=stock<50?'var(--dark)':'var(--a)';}
+    if(restEl){restEl.value=rest.toFixed(1)+' lb';restEl.style.color=rest<0?'var(--dark)':rest<stock*0.2?'var(--a)':'var(--g)';}
+  }
+}
+
+function fillCremaLoteSelect(){
+  const sel=document.getElementById('ce-lote');
+  if(!sel) return;
+  sel.innerHTML='<option value="">-- Seleccionar lote --</option>'+
+    CR.map(c=>{
+      const stock=getStockCremaLote(c.lote);
+      return`<option value="${c.lote}">${c.lote} · ${stock.toFixed(1)} lb disp. · Exp: ${fmtD(c.expira)}</option>`;
+    }).join('');
+  sel.onchange=()=>calcTotalCrema();
+}
+
+function addCrema(){
+  setDef('cr-fecha');
+  const lote=document.getElementById('cr-lote').value.trim();
+  const fecha=document.getElementById('cr-fecha').value;
+  const expira=document.getElementById('cr-expira').value;
+  const lb=+document.getElementById('cr-lb').value||0;
+  const oper=document.getElementById('cr-oper').value;
+
+  // Required fields
+  const missing=[];
+  if(!lote) missing.push('Lote');
+  if(!fecha) missing.push('Fecha de recibo');
+  if(!expira) missing.push('Fecha de expiración');
+  if(!lb) missing.push('Libras recibidas');
+  if(!oper) missing.push('Operador');
+  if(missing.length){alert('Campos obligatorios faltantes:\n• '+missing.join('\n• '));return;}
+
+  // Duplicate lote check
+  if(CR.find(c=>c.lote===lote)){alert('⚠️ Ya existe un TOTE con el lote '+lote+'. El lote es la llave primaria.');return;}
+
+  CR.push({lote,fecha,expira,prov:'Hiland Dairy Foods',lb,oper,obs:document.getElementById('cr-obs').value});
+  save(); renderCrema(); renderCremaStock(); fillCremaLoteSelect();
+  ['cr-lote','cr-lb','cr-obs'].forEach(id=>document.getElementById(id).value='');
+  ['cr-fecha','cr-expira'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('cr-oper').value='';
+  document.getElementById('cr-oper').value='';
+}
+
+function limpiarCrema(){
+  ['cr-lote','cr-lb','cr-obs'].forEach(id=>document.getElementById(id).value='');
+  ['cr-fecha','cr-expira'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('cr-oper').value='';
+}
+
+function delCR(i){if(confirm('¿Eliminar?')){CR.splice(i,1);save();renderCrema();renderCremaStock();fillCremaLoteSelect();}}
+
+function renderCrema(){
+  const tb=document.getElementById('tb-crema');
+  if(!tb) return;
+  if(!CR.length){tb.innerHTML='<tr class="empty"><td colspan="8">Sin TOTES registrados</td></tr>';return;}
+  tb.innerHTML=CR.map((c,i)=>{
+    const stock=getStockCremaLote(c.lote);
+    const usado=c.lb-stock;
+    const expColor=c.expira&&new Date(c.expira)<new Date()?'color:var(--dark);font-weight:600':'';
+    return`<tr>
+      <td><span class="badge bg">${c.lote}</span></td>
+      <td>${fmtD(c.fecha)}</td>
+      <td style="${expColor}">${fmtD(c.expira)}</td>
+      <td style="font-weight:600">${Number(c.lb).toLocaleString()}</td>
+      <td style="color:var(--b)">${usado.toFixed(1)}</td>
+      <td style="font-weight:700;color:${stock<=0?'var(--dark)':stock<c.lb*0.2?'var(--a)':'var(--g)'}">${stock.toFixed(1)}</td>
+      <td style="font-size:11px">${c.obs||'-'}</td>
+      <td><button class="btn btn-sm btn-del" onclick="delCR(${i})">✕</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function renderCremaStock(){
+  const div=document.getElementById('crema-stock-cards');
+  if(!div) return;
+  if(!CR.length){div.innerHTML='<div style="text-align:center;padding:20px;color:var(--muted);font-size:13px;grid-column:1/-1">Sin lotes registrados</div>';return;}
+  div.innerHTML=CR.map(c=>{
+    const stock=getStockCremaLote(c.lote);
+    const pct=c.lb>0?(stock/c.lb*100).toFixed(0):0;
+    const color=stock<=0?'var(--dark)':stock<c.lb*0.2?'var(--a)':'var(--g)';
+    const expVence=c.expira&&new Date(c.expira)<new Date();
+    return`<div style="background:var(--card);border:1px solid var(--border);border-radius:var(--rad);padding:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span class="badge bg">${c.lote}</span>
+        ${expVence?'<span class="badge" style="background:var(--dark1);color:var(--dark)">⚠ Expirado</span>':''}
+      </div>
+      <div style="font-size:22px;font-weight:700;font-family:'IBM Plex Mono',monospace;color:${color}">${stock.toFixed(1)} lb</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:2px">de ${Number(c.lb).toLocaleString()} lb · ${pct}% restante</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:4px">Hiland Dairy Foods · Exp: ${fmtD(c.expira)}</div>
+      <div style="margin-top:8px;height:4px;background:var(--border);border-radius:2px;">
+        <div style="height:4px;border-radius:2px;width:${pct}%;background:${color}"></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function addEmpaqueCrema(){
+  setDef('ce-fecha');
+  const fecha=document.getElementById('ce-fecha').value;
+  const lote=document.getElementById('ce-lote').value;
+  const total=+document.getElementById('ce-total').value||0;
+  if(!fecha||!lote){alert('Ingresa fecha y selecciona el lote de crema');return;}
+  if(!total){alert('Ingresa las libras empacadas');return;}
+  const stock=getStockCremaLote(lote);
+  if(total>stock+0.01){alert(`⚠️ Las libras a empacar (${total.toFixed(1)}) superan el stock disponible (${stock.toFixed(1)} lb).`);return;}
+  CE.push({fecha,lote,total,
+    oper:document.getElementById('ce-oper').value,
+    obs:document.getElementById('ce-obs').value});
+  save(); renderEmpaqueCrema(); renderCrema(); renderCremaStock(); fillCremaLoteSelect();
+  ['ce-total','ce-oper','ce-obs'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('ce-fecha').value='';
+  document.getElementById('ce-lote').value='';
+  document.getElementById('ce-stock-disp').textContent='— lb';
+  const restEl=document.getElementById('ce-stock-rest');if(restEl)restEl.value='';
+}
+
+function delCE(i){if(confirm('¿Eliminar?')){CE.splice(i,1);save();renderEmpaqueCrema();renderCrema();renderCremaStock();fillCremaLoteSelect();}}
+
+function renderEmpaqueCrema(){
+  const tb=document.getElementById('tb-empcrema');
+  if(!tb) return;
+  if(!CE.length){tb.innerHTML='<tr class="empty"><td colspan="6">Sin empaque registrado</td></tr>';return;}
+  tb.innerHTML=CE.map((e,i)=>`<tr>
+    <td>${fmtD(e.fecha)}</td>
+    <td><span class="badge bg">${e.lote}</span></td>
+    <td style="font-weight:700;color:var(--a)">${e.total.toFixed(1)} lb</td>
+    <td>${e.oper||'-'}</td>
+    <td style="font-size:11px">${e.obs||'-'}</td>
+    <td><button class="btn btn-sm btn-del" onclick="delCE(${i})">✕</button></td>
+  </tr>`).join('');
+}
+
+// Load examples for visualization
+TK=[
+  {lt:"22006032",ticket:"0102053541",fecha_llegada:"2026-04-15",hora_llegada:"03:04",fecha_recibido:"2026-04-15",hora_recibido:"14:39",recibe:"JAVIER LEYVA",prov:"Dairy Farmers of America",penviado:68041,precibido:66779,varianza:-1262,galones:7765,obs:"",source:"PDF",cerrado:false},
+  {lt:"22008541",ticket:"0102061832",fecha_llegada:"2026-04-17",hora_llegada:"02:48",fecha_recibido:"2026-04-17",hora_recibido:"13:55",recibe:"MARLON SALMERON",prov:"Dairy Farmers of America",penviado:68200,precibido:67100,varianza:-1100,galones:7802,obs:"",source:"PDF",cerrado:true,desperdicio:202,fechaCierre:"2026-04-17"},
+];
+PR=[
+  {lote:"105A/26",fecha:"2026-04-15",lt:"22006032",batch:"A",oper:"JAVIER LEYVA",gdis:7765,gusados:3800,gperdidos:0,grestantes:3965,tipo:"Llanero",moldes:42,lbqueso:3200,porcionado:2800,bloques:280,bajopeso:80,recortes:40,recortesTot:120,rend:"1.188",obs:""},
+  {lote:"105B/26",fecha:"2026-04-15",lt:"22006032",batch:"B",oper:"MARLON SALMERON",gdis:3965,gusados:3800,gperdidos:0,grestantes:165,tipo:"Freir",moldes:38,lbqueso:3400,porcionado:2900,bloques:360,bajopeso:90,recortes:50,recortesTot:140,rend:"1.118",obs:""},
+  {lote:"107A/26",fecha:"2026-04-17",lt:"22008541",batch:"A",oper:"JAVIER LEYVA",gdis:7802,gusados:3800,gperdidos:0,grestantes:4002,tipo:"Llanero",moldes:41,lbqueso:3250,porcionado:2850,bloques:270,bajopeso:85,recortes:45,recortesTot:130,rend:"1.169",obs:""},
+  {lote:"107B/26",fecha:"2026-04-17",lt:"22008541",batch:"B",oper:"MARLON SALMERON",gdis:4002,gusados:3800,gperdidos:0,grestantes:202,tipo:"Freir",moldes:39,lbqueso:3380,porcionado:2900,bloques:350,bajopeso:88,recortes:42,recortesTot:130,rend:"1.124",obs:""},
+];
+
+renderTanques(); renderProd(); renderCuajada(); renderCuajadaBalance(); renderMano(); renderManoProduccion(); renderCrema(); renderEmpaqueCrema();
+
+// Auto-navigate to balance tab
+setTimeout(function(){
+  document.querySelectorAll('.ntab').forEach(function(t){t.classList.remove('on');});
+  document.querySelectorAll('.pane').forEach(function(p){p.classList.remove('on');});
+  document.querySelectorAll('.ntab')[2].classList.add('on');
+  document.getElementById('pane-balance').classList.add('on');
+  renderBalance();
+},100);
+
+
+
+</script>
+</body>
+</html>
